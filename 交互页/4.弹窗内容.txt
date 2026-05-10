@@ -1,0 +1,28 @@
+“场景四-记忆1”的弹窗内容：
+-中文标题：记忆1
+-英文标题:(自行翻译)
+-中文描述：空间场域：毛坯房。我们在这一未加修饰的封闭坐标内经历了长期的滞留。在此状态下，“出去走走”演变为一项每日必须执行的策展行为。道路边缘的所有随机日常客体，均被我们提取并重构为这场日复一日的展览中的现成品。
+-英文描述：Spatial site: Unfinished room. We experienced a prolonged period of containment within this raw, enclosed coordinate. Under this condition, the act of "going for a walk” evolved into a daily mandatory curatorial practice. All random, everyday objects along the roadside were extracted by us and reframed as ready-mades within this recurring exhibition.
+-（图片不变）
+
+“场景四-记忆2”的弹窗内容：
+-中文标题：记忆2
+-英文标题:(自行翻译)
+-中文描述：整整十个小时，我们走向海边
+-英文描述：For ten whole hours, we walked toward the sea.
+-（图片不变）
+
+场景四中白色连接线的交互弹窗内容（放置两张图片，上下布局，左右对齐）：
+1.
+-中文标题：《观海制》
+-英文标题；《The Sea-Viewing System》
+-中文描述：
+10:32:55/2024/1080p彩色单频录像(有声)[换行]
+观海制是场10小时32分钟的徒步，以《徐霞客游记》中旅程的开始—佘山，作为这场山水行动的开始点，扮演一名“职业行走专业”的实习生，贯穿城市走向海边，完成对于城市与山水之间的脚步丈量。我们总在努力与奋斗中填塞名为“意义”的沟壑，但也许意义的来源是一次本能的冲动。我将11小时的徒步视频切割成了63份，根据时间先后顺序，依次放入办公表格中循环播放，形成一份录像形式的工作记录表。传统的社会契约关系下，人们习惯用“工时制度”衡量价值，却在此过程中肢解了体验的完整性。
+-英文描述：
+10:32:55 / 2024 / 1080p Color Single-Channel Video (Sound)[换行]
+Guan Hai Zhi is a 10-hour and 32-minute trek. Taking Sheshan—the starting point of the journey in The Travel Diaries of Xu Xiake—as the genesis of this Shan Shui action, I role-played as an intern majoring in "Professional Walking." Traversing from the city to the sea, this journey completes a physical measurement of the space between the urban landscape and nature (Shan Shui) through footsteps.[换行]
+We are constantly attempting to fill the ravine called "meaning" through relentless effort and struggle, yet perhaps the true source of meaning stems from a primal, instinctual impulse. I sliced the 11-hour walking footage into 63 segments and embedded them sequentially into an office spreadsheet to loop continuously, thereby creating a video-format timesheet. Under traditional social contracts, society is accustomed to measuring value through the "working-hour system," yet in doing so, it completely dismembers the integrity and wholeness of human experience.
+-图片路径：
+D:\twin\personal-profit\braindance-portfolio\交互页\4\1.png
+D:\twin\personal-profit\braindance-portfolio\交互页\4\2.png

@@ -1,0 +1,42 @@
+“场景五-记忆1”的弹窗内容：
+-中文标题：记忆1
+-英文标题:(自行翻译)
+-中文描述：行动档案：首次田野调查。空间坐标：上海。我在此提取了关于城市公共空间与社会凝视的观察切片：仅在“万圣节”这一特定的时间节点内，主体以高饱和度、反常规的视觉形态介入公共场域，方能豁免于群体的目光审视与话语规训。
+-英文描述：Action archive: Initial fieldwork. Spatial coordinate: Shanghai. I extracted an observational slice regarding urban public space and the societal gaze: only within the specific temporal node of "Halloween" can a subject intervene in the public site with a highly saturated, non-normative visual presentation, thereby achieving exemption from collective scrutiny and discursive discipline.
+-（图片不变）
+
+“场景五-记忆2”的弹窗内容：
+-中文标题：记忆2
+-英文标题:(自行翻译)
+-中文描述：行动档案：第二次田野调查。在此次行为采集中，我聚焦于“散漫”与“邋遢”等非结构化、反常规的身体呈现。审视这一社会切片：主体所展现的无序状态，与其所承受的外部规训与约束感之间，构成了一种的结构性对等。越轨行为的烈度，也许是系统约束力的镜像映射。
+-英文描述：Action archive: Second fieldwork. In this behavioral collection, I focused on unstructured, anti-normative bodily presentations such as "indiscipline" and "sloppiness." Examining this social slice: the disordered state exhibited by the subject constitutes a strict structural equivalence with the external discipline and sense of constraint they endure. The intensity of the anti-normative behavior is, in essence, a mirror reflection of the systemic constraint.
+-（图片不变）
+
+场景五中白色连接线的交互弹窗内容：
+1.
+-中文标题：《在车墩的729天》
+-英文标题；《729 Days in Chedun》
+-中文描述：
+12'9"/2024-2025/720p单频影像（无声）[换行]
+作品以访谈对象的信息训练图片模型，通过AIGC的电脑算法对访谈对象的生活经历进行模拟；以“门”的意象作为其生活标识，将人工智能作为访谈对象的思维化身，让图像模型“回忆”在车墩镇生活的729天，进行图片成像与图像成影。[换行]
+ 通过人工智能沟通过去与未来之间的联系，将人的经历数字化，使其不同时期的生活状态产生多种可能性。通过不同的图片呈现，发掘角色相同的生活痕迹，思考人的固定身份在不同场域中的共通性。 
+-英文描述：
+10:32:55 / 2024 / 1080p Color Single-Channel Video (Sound)[换行]
+The project trains an image generation model using data derived from an interviewee, employing AIGC (Artificial Intelligence Generated Content) computer algorithms to simulate their life experiences. Utilizing the imagery of a "door" as a marker of existence, the artificial intelligence serves as the intellectual avatar of the interviewee. The image model is directed to "recollect" the 729 days of life in Chedun Town, generating both static images and moving film sequences based on these memories.[换行]
+By bridging the connections between past and future via artificial intelligence, human experience is digitized, allowing for multiple possibilities within life states from different periods. Through diverse visual presentations, the work unearths shared traces of life within the subject, reflecting upon the commonalities of a fixed human identity across differing domains.
+-图片路径：
+D:\twin\personal-profit\braindance-portfolio\交互页\5\1.png
+
+2.
+-中文标题：《换位思考》
+-英文标题；《Shifting Perspectives》
+-中文描述：
+720p单频影像（无声）/2'32" /2025[换行]
+作品以访谈对象的信息训练图片模型，通过AIGC的电脑算法对访谈对象的思维模式进行模拟，以“门”的意向作为身份标识，将人工智能作为人身份的化身，之间的羁绊对反应在其生活中的四个身份：“父亲”“群演”“杀马特”“避世者”进行视频成像。通过人工智能沟通人与人，身份与身份，过去与未来，现实与理想。数字化身的形式，将人同时拥有的多重身份角色具象化，思考个体之下多重身份之间的关系。
+-英文描述：
+2’32” / 2025 / 720p Single-Channel Video (Silent)[换行]
+The project trains an image generation model using data derived from the interviewee, employing AIGC algorithms to simulate their cognitive patterns. Utilizing the imagery of a "door" as an identity marker, the artificial intelligence serves as an avatar of human identity. It maps the entanglements that reflect four distinct roles within the subject's life: the "Father," the "Background Actor," the "Shamate," and the "Recluse," generating video sequences for each.[换行]
+Through artificial intelligence, the artwork bridges the connections between individuals, between disparate identities, between the past and the future, and between reality and ideals. The medium of digital avatars concretizes the multiple roles simultaneously inhabited by a single person, prompting a deeper reflection on the intricate relationships among diverse identities coexisting within the individual.
+-图片路径：
+D:\twin\personal-profit\braindance-portfolio\交互页\5\2.png
+D:\twin\personal-profit\braindance-portfolio\交互页\5\3.png

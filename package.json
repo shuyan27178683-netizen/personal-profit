@@ -1,0 +1,15 @@
+{
+  "name": "braindance-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website",
+  "type": "module",
+  "scripts": {
+    "dev": "npx vite --host --port 3000",
+    "build": "mkdir -p dist && cp -r *.html 引导页 场景页 交互页 dist/ 2>/dev/null || true",
+    "preview": "npx vite preview"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5",
+    "vite": "^5.4.0"
+  }
+}

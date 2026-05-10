@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | 作品集</title>
+
+    <!-- Fonts: 青柳隶书 + Marcellus -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Aoyagi Reisho';
+            src: url('https://chinese-font.netlify.app/packages/aoyagireisyosimo2/dist/%E9%9D%92%E6%9F%B3%E8%BE%BA%E6%9B%B8%E4%BD%93/result.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+
+    <style>
+        /* ========================================
+           CSS RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.9);
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --accent-gold: #c9a961;
+            --bg-overlay: rgba(0, 0, 0, 0.4);
+            --font-cn: 'Aoyagi Reisho', 'STKaiti', 'KaiTi', serif;
+            --font-en: 'Marcellus', 'Times New Roman', serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-cn);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Background Image */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            background-image: url('引导页/2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.9) contrast(0.95);
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background: radial-gradient(ellipse at center, transparent 0%, transparent 60%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-en);
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .lang-switch:hover { opacity: 0.7; }
+
+        /* ========================================
+           STAGE 1: TARGET PROFILE
+           ======================================== */
+        #stage-profile {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .profile-container {
+            display: flex;
+            gap: 60px;
+            width: 85vw;
+            max-width: 1200px;
+            height: auto;
+            max-height: 75vh;
+            padding: 40px;
+            background: transparent;
+            border: none;
+        }
+
+        .profile-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-name {
+            font-family: var(--font-cn);
+            font-size: 28px;
+            letter-spacing: 8px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .profile-name-en {
+            font-family: var(--font-en);
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .profile-section { line-height: 2.2; }
+
+        .profile-section-title {
+            font-family: var(--font-cn);
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            border: none;
+        }
+
+        .profile-content {
+            font-family: var(--font-cn);
+            font-size: 14px;
+            line-height: 2.4;
+            color: var(--text-secondary);
+            text-align: justify;
+        }
+
+        .profile-projects {
+            list-style: none;
+            font-family: var(--font-cn);
+            font-size: 13px;
+            line-height: 2.6;
+            color: var(--text-secondary);
+        }
+
+        .profile-projects li { position: relative; padding-left: 0; }
+
+        .profile-image-wrapper {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: top right;
+            filter: none;
+        }
+
+        /* ========================================
+           STAGE 2: NAVIGATION PROTOCOL
+           ======================================== */
+        #stage-protocol {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .protocol-container {
+            text-align: center;
+            padding: 40px 60px;
+            background: transparent;
+            border: none;
+            max-width: 600px;
+        }
+
+        .protocol-list { list-style: none; text-align: center; }
+
+        .protocol-item {
+            font-family: var(--font-cn);
+            font-size: 16px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .protocol-item:last-child { margin-bottom: 0; }
+
+        .protocol-item .key {
+            font-family: var(--font-en);
+            display: inline-block;
+            min-width: 100px;
+            margin-right: 15px;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        /* ========================================
+           STAGE 3: BRAIN DANCE MAIN
+           ======================================== */
+        #braindance-main {
+            position: fixed;
+            inset: 0;
+            display: none;
+            background: #1a1a2e;
+            z-index: 300;
+            overflow: hidden;
+        }
+
+        /* ESC Exit Button */
+        .esc-exit {
+            position: fixed;
+            top: 70px;
+            left: 30px;
+            z-index: 1001;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            font-family: var(--font-cn);
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .esc-exit:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Stage 3 Background Image */
+        .stage3-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-image: url('场景页/替换背景页/1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        /* Scene Container */
+        .scene-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scene-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Scene - Individual scenes */
+        .scene {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            overflow: hidden;
+        }
+
+        .scene.active { opacity: 1; }
+
+        /* Scene 1: Memory Images Container */
+        .scene-memories {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SVG Lines Container */
+        .lines-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .memory-line {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 1;
+            fill: none;
+        }
+
+        /* Memory Item */
+        .memory-item {
+            position: absolute;
+            width: 15vw;
+            height: 15vw;
+            z-index: 2;
+        }
+
+        .memory-item.active {
+            z-index: 100;
+        }
+
+        .memory-item.active .memory-image {
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+        }
+
+        .memory-item.locked .memory-image {
+            filter: none;
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Memory Number Label - Inside image using percentage */
+        .memory-number {
+            position: absolute;
+            bottom: 15%;
+            right: 15%;
+            font-family: var(--font-en);
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Scene 2-6 - Placeholder for future content */
+        .scene-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scene-2 { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .scene-3 { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+        .scene-4 { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+        .scene-5 { background: linear-gradient(135deg, #3d2b56 0%, #b06ab3 100%); }
+        .scene-6 { background: linear-gradient(135deg, #232526 0%, #414345 100%); }
+
+        .scene-label {
+            font-family: var(--font-en);
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 8px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 60%;
+            max-width: 800px;
+        }
+
+        .progress-track {
+            position: relative;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            pointer-events: none;
+        }
+
+        .progress-dots {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .progress-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .progress-dot:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .dot-label {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-cn);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            white-space: nowrap;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .progress-dot:hover .dot-label,
+        .progress-dot.active .dot-label { opacity: 1; }
+
+        .progress-dot:nth-child(1) .dot-label { opacity: 1; }
+
+        /* Control Hint */
+        .control-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            font-family: var(--font-cn);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .control-hint.visible { opacity: 1; }
+
+        /* Bottom Prompt */
+        .bottom-prompt {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            letter-spacing: 4px;
+            z-index: 500;
+            text-align: center;
+            white-space: nowrap;
+            color: var(--text-muted);
+        }
+
+        .lang-en .bottom-prompt {
+            font-family: var(--font-en);
+            letter-spacing: 3px;
+        }
+
+        .lang-cn .bottom-prompt {
+            font-family: var(--font-cn);
+            letter-spacing: 6px;
+        }
+
+        /* Fade animations */
+        .fade-out-slow { animation: fadeOutSlow 1s ease-out forwards; }
+        @keyframes fadeOutSlow { from { opacity: 1; } to { opacity: 0; } }
+
+        .fade-in-slow { animation: fadeInSlow 1s ease-out forwards; }
+        @keyframes fadeInSlow { from { opacity: 0; } to { opacity: 1; } }
+
+        .stage-fade-out { animation: stageFadeOut 1s ease-out forwards; }
+        @keyframes stageFadeOut { to { opacity: 0; } }
+
+        .hidden { display: none !important; }
+
+        body.lang-en { font-family: var(--font-en); }
+        body.lang-en .profile-name {
+            font-family: var(--font-en);
+            letter-spacing: 4px;
+        }
+        body.lang-en .profile-section-title {
+            font-family: var(--font-en);
+            letter-spacing: 3px;
+        }
+        body.lang-en .profile-content,
+        body.lang-en .profile-projects {
+            font-family: var(--font-en);
+            line-height: 2;
+        }
+    </style>
+</head>
+<body class="lang-cn">
+    <!-- Background Image -->
+    <div class="bg-image"></div>
+    <div class="vignette"></div>
+
+    <!-- Language Switcher -->
+    <button class="lang-switch" id="lang-switch">【EN/中文】</button>
+
+    <!-- ========================================
+         STAGE 1: TARGET PROFILE
+         ======================================== -->
+    <div id="stage-profile">
+        <div class="profile-container">
+            <div class="profile-text">
+                <div>
+                    <h1 class="profile-name" id="profile-name">钟林君</h1>
+                    <div class="profile-name-en" id="profile-name-en">Linjun Zhong</div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title" id="bio-title">个人简介</h2>
+                    <p class="profile-content" id="bio-content">
+                        通过行为实践、社会调查、研究实验等方法聚焦于当代社会语境下身份关系的研究；以录像、行为、装置、人工智能技术等媒介进行艺术创作，思考人与人、人与社会、人与自然、人与信仰、人与虚拟对象等不同关系之间存在的身份场域。
+                    </p>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title" id="projects-title">实践经历</h2>
+                    <ul class="profile-projects" id="projects-list">
+                        <li>CONVERSE店铺设计合作项目</li>
+                        <li>CONVERSE创想计划</li>
+                        <li>车墩影视基地上海电影节</li>
+                        <li>深圳市海上艺术中心设计合作</li>
+                        <li>浙江省宁波市鄞江古镇文旅改造项目</li>
+                        <li>2023 "火星潮流艺术节"，武汉</li>
+                        <li>2024 "平行时空AIGC艺术展"，王小慧美术馆，上海</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="profile-image-wrapper">
+                <div class="profile-image-container">
+                    <img src="引导页/1.png" alt="Portrait" class="profile-image" id="profile-avatar" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-prompt" id="prompt1">按任意键继续</div>
+    </div>
+
+    <!-- ========================================
+         STAGE 2: NAVIGATION PROTOCOL
+         ======================================== -->
+    <div id="stage-protocol">
+        <div class="protocol-container">
+            <ul class="protocol-list">
+                <li class="protocol-item">
+                    <span class="key" id="key-scroll">[ 滚轮 ]</span>
+                    <span id="control-scroll">锚定鼠标位置缩放画面</span>
+                </li>
+                <li class="protocol-item">
+                    <span class="key" id="key-wasd">[ W A S D ]</span>
+                    <span id="control-wasd">控制画面视口的上/左/下/右移动</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bottom-prompt" id="prompt2">按任意键继续</div>
+    </div>
+
+    <!-- ========================================
+         STAGE 3: MAIN INTERFACE
+         ======================================== -->
+    <div id="braindance-main">
+        <!-- Stage 3 Background Image -->
+        <div class="stage3-bg"></div>
+
+        <!-- ESC Exit Button -->
+        <button class="esc-exit" id="esc-exit">【esc退出】</button>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-track" id="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-dots" id="progress-dots">
+                    <div class="progress-dot active" data-scene="1">
+                        <span class="dot-label">记忆之前</span>
+                    </div>
+                    <div class="progress-dot" data-scene="2">
+                        <span class="dot-label">2</span>
+                    </div>
+                    <div class="progress-dot" data-scene="3">
+                        <span class="dot-label">3</span>
+                    </div>
+                    <div class="progress-dot" data-scene="4">
+                        <span class="dot-label">4</span>
+                    </div>
+                    <div class="progress-dot" data-scene="5">
+                        <span class="dot-label">5</span>
+                    </div>
+                    <div class="progress-dot" data-scene="6">
+                        <span class="dot-label">6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Hint -->
+        <div class="control-hint" id="control-hint">
+            F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置
+        </div>
+
+        <!-- Scene Container -->
+        <div class="scene-container">
+            <div class="scene-viewport" id="scene-viewport">
+                <!-- Scene 1: Memories -->
+                <div class="scene active" data-scene="1">
+                    <div class="scene-memories" id="scene1-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 -->
+                        <div class="memory-item" data-memory="1" style="left: 10%; top: 15%;">
+                            <img src="场景页/1/1.png" alt="Memory 1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 -->
+                        <div class="memory-item" data-memory="2" style="left: 55%; top: 10%;">
+                            <img src="场景页/1/2.jpg" alt="Memory 2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                        <!-- Memory 3 -->
+                        <div class="memory-item" data-memory="3" style="left: 25%; top: 50%;">
+                            <img src="场景页/1/3.jpg" alt="Memory 3" class="memory-image">
+                            <span class="memory-number">3</span>
+                        </div>
+                        <!-- Memory 4 -->
+                        <div class="memory-item" data-memory="4" style="left: 65%; top: 45%;">
+                            <img src="场景页/1/4.jpg" alt="Memory 4" class="memory-image">
+                            <span class="memory-number">4</span>
+                        </div>
+                        <!-- Memory 5 -->
+                        <div class="memory-item" data-memory="5" style="left: 40%; top: 25%;">
+                            <img src="场景页/1/5.png" alt="Memory 5" class="memory-image">
+                            <span class="memory-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 2-6: Placeholders -->
+                <div class="scene scene-2" data-scene="2">
+                    <div class="scene-placeholder">
+                        <span class="scene-label">SCENE 2</span>
+                    </div>
+                </div>
+                <div class="scene scene-3" data-scene="3">
+                    <div class="scene-placeholder">
+                        <span class="scene-label">SCENE 3</span>
+                    </div>
+                </div>
+                <div class="scene scene-4" data-scene="4">
+                    <div class="scene-placeholder">
+                        <span class="scene-label">SCENE 4</span>
+                    </div>
+                </div>
+                <div class="scene scene-5" data-scene="5">
+                    <div class="scene-placeholder">
+                        <span class="scene-label">SCENE 5</span>
+                    </div>
+                </div>
+                <div class="scene scene-6" data-scene="6">
+                    <div class="scene-placeholder">
+                        <span class="scene-label">SCENE 6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        // I18N
+        const TRANSLATIONS = {
+            zh: { langButton: '【EN/中文】', name: '钟林君', nameEn: 'Linjun Zhong', bioTitle: '个人简介', bioContent: '通过行为实践、社会调查、研究实验等方法聚焦于当代社会语境下身份关系的研究；以录像、行为、装置、人工智能技术等媒介进行艺术创作，思考人与人、人与社会、人与自然、人与信仰、人与虚拟对象等不同关系之间存在的身份场域。', projectsTitle: '实践经历', projects: ['CONVERSE店铺设计合作项目', 'CONVERSE创想计划', '车墩影视基地上海电影节', '深圳市海上艺术中心设计合作', '浙江省宁波市鄞江古镇文旅改造项目', '2023 "火星潮流艺术节"，武汉', '2024 "平行时空AIGC艺术展"，王小慧美术馆，上海'], prompt1: '按任意键继续', prompt2: '按任意键继续', keyScroll: '[ 滚轮 ]', keyWASD: '[ W A S D ]', controlScroll: '锚定鼠标位置缩放画面', controlWASD: '控制画面视口的上/左/下/右移动', dotLabels: ['记忆之前', '2', '3', '4', '5', '6'], controlHint: 'F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置' },
+            en: { langButton: '【中文/EN】', name: 'Linjun Zhong', nameEn: '', bioTitle: 'Personal Bio', bioContent: 'Focusing on identity relationships in contemporary social contexts through behavioral practice, social investigation, and research experiments; creating art through video, performance, installation, and AI technologies, exploring identity fields between people and society, nature, faith, and virtual objects.', projectsTitle: 'Selected Projects', projects: ['CONVERSE Store Design Collaboration', 'CONVERSE Creative Program', 'Chedun Film Studio - Shanghai Film Festival', 'Shenzhen Maritime Art Center Design Collaboration', 'Zhejiang Ningbo Yinjiang Ancient Town Renovation', '2023 "Mars Trend Art Festival", Wuhan', '2024 "Parallel Space AIGC Art Exhibition", Wang Xiaohui Art Museum, Shanghai'], prompt1: 'Press any key to continue', prompt2: 'Press any key to continue', keyScroll: '[ SCROLL ]', keyWASD: '[ W A S D ]', controlScroll: 'Zoom in/out from cursor position', controlWASD: 'Pan viewport Up/Left/Down/Right', dotLabels: ['Before Memory', '2', '3', '4', '5', '6'], controlHint: 'F1-F5 Select Memory | WASD Move | Scroll Zoom | Enter Lock' }
+        };
+        let currentLang = 'zh';
+        const STATE = { PROFILE: 1, PROTOCOL: 2, MAIN: 3 };
+        let currentState = STATE.PROFILE, isTransitioning = false, currentScene = 1;
+        const scene1State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false}, 5: {x:0,y:0,zoom:1,locked:false} } };
+        const lineConnections = [[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]];
+        const keys = { w: false, a: false, s: false, d: false };
+        const elements = { body: document.body, stageProfile: document.getElementById('stage-profile'), stageProtocol: document.getElementById('stage-protocol'), braindanceMain: document.getElementById('braindance-main'), langSwitch: document.getElementById('lang-switch'), escExit: document.getElementById('esc-exit'), controlHint: document.getElementById('control-hint'), linesSvg: document.getElementById('lines-svg'), progressTrack: document.getElementById('progress-track'), progressFill: document.getElementById('progress-fill'), progressDots: document.querySelectorAll('.progress-dot'), scenes: document.querySelectorAll('.scene'), memoryItems: document.querySelectorAll('.memory-item'), profileName: document.getElementById('profile-name'), profileNameEn: document.getElementById('profile-name-en'), bioTitle: document.getElementById('bio-title'), bioContent: document.getElementById('bio-content'), projectsTitle: document.getElementById('projects-title'), projectsList: document.getElementById('projects-list'), prompt1: document.getElementById('prompt1'), prompt2: document.getElementById('prompt2'), keyScroll: document.getElementById('key-scroll'), keyWASD: document.getElementById('key-wasd'), controlScroll: document.getElementById('control-scroll'), controlWASD: document.getElementById('control-wasd') };
+
+        function switchLanguage() { currentLang = currentLang === 'zh' ? 'en' : 'zh'; const t = TRANSLATIONS[currentLang]; elements.body.className = currentLang === 'zh' ? 'lang-cn' : 'lang-en'; elements.langSwitch.textContent = t.langButton; elements.profileName.textContent = t.name; elements.profileNameEn.textContent = t.nameEn; elements.bioTitle.textContent = t.bioTitle; elements.bioContent.textContent = t.bioContent; elements.projectsTitle.textContent = t.projectsTitle; elements.prompt1.textContent = t.prompt1; elements.projectsList.innerHTML = t.projects.map(p => '<li>' + p + '</li>').join(''); elements.keyScroll.textContent = t.keyScroll; elements.keyWASD.textContent = t.keyWASD; elements.controlScroll.textContent = t.controlScroll; elements.controlWASD.textContent = t.controlWASD; elements.prompt2.textContent = t.prompt2; elements.controlHint.textContent = t.controlHint; elements.progressDots.forEach((dot, index) => { const label = dot.querySelector('.dot-label'); if (label) label.textContent = t.dotLabels[index]; }); }
+        elements.langSwitch.addEventListener('click', (e) => { e.stopPropagation(); switchLanguage(); });
+        function transitionToProtocol() { if (isTransitioning) return; isTransitioning = true; elements.stageProfile.classList.add('stage-fade-out'); setTimeout(() => { elements.stageProfile.style.display = 'none'; elements.stageProtocol.style.display = 'flex'; elements.stageProtocol.style.opacity = '0'; elements.stageProtocol.style.animation = 'fadeIn 0.8s ease-out forwards'; currentState = STATE.PROTOCOL; isTransitioning = false; }, 800); }
+        function transitionToMain() { if (isTransitioning) return; isTransitioning = true; elements.stageProtocol.classList.add('fade-out-slow'); setTimeout(() => { elements.stageProtocol.style.display = 'none'; elements.stageProtocol.classList.remove('fade-out-slow'); elements.braindanceMain.style.display = 'block'; elements.braindanceMain.classList.add('fade-in-slow'); elements.controlHint.classList.add('visible'); currentState = STATE.MAIN; isTransitioning = false; createLines(); updateLines(); requestAnimationFrame(gameLoop); setTimeout(() => { elements.braindanceMain.classList.remove('fade-in-slow'); }, 1000); }, 1000); }
+        function returnToProfile() { if (isTransitioning) return; isTransitioning = true; deselectAllMemories(); elements.braindanceMain.classList.add('fade-out-slow'); elements.controlHint.classList.remove('visible'); setTimeout(() => { elements.braindanceMain.style.display = 'none'; elements.braindanceMain.classList.remove('fade-out-slow'); resetViewport(); elements.stageProfile.style.display = 'flex'; elements.stageProfile.style.opacity = '0'; elements.stageProfile.classList.add('fade-in-slow'); currentState = STATE.PROFILE; currentScene = 1; isTransitioning = false; switchSceneUI(1); setTimeout(() => { elements.stageProfile.classList.remove('fade-in-slow'); }, 1000); }, 1000); }
+        function switchScene(sceneNum) { if (sceneNum === currentScene || isTransitioning) return; isTransitioning = true; deselectAllMemories(); const currentSceneEl = document.querySelector('.scene[data-scene="' + currentScene + '"]'); const nextSceneEl = document.querySelector('.scene[data-scene="' + sceneNum + '"]'); if (!currentSceneEl || !nextSceneEl) { isTransitioning = false; return; } updateProgressBar(sceneNum); currentSceneEl.style.opacity = '0'; currentSceneEl.classList.remove('active'); setTimeout(() => { elements.progressDots.forEach(dot => { dot.classList.remove('active'); if (parseInt(dot.dataset.scene) === sceneNum) dot.classList.add('active'); }); nextSceneEl.classList.add('active'); nextSceneEl.style.opacity = '1'; currentScene = sceneNum; isTransitioning = false; if (sceneNum === 1) updateLines(); }, 1000); }
+        function switchSceneUI(sceneNum) { elements.scenes.forEach(scene => { scene.classList.remove('active'); scene.style.opacity = '0'; }); const targetScene = document.querySelector('.scene[data-scene="' + sceneNum + '"]'); if (targetScene) { targetScene.classList.add('active'); targetScene.style.opacity = '1'; } elements.progressDots.forEach(dot => { dot.classList.remove('active'); if (parseInt(dot.dataset.scene) === sceneNum) dot.classList.add('active'); }); updateProgressBar(sceneNum); }
+        function updateProgressBar(sceneNum) { elements.progressFill.style.width = ((sceneNum - 1) / 5) * 100 + '%'; }
+        function createLines() { elements.linesSvg.innerHTML = ''; lineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-' + pair[0] + '-' + pair[1]); elements.linesSvg.appendChild(line); }); }
+        function updateLines() { if (currentScene !== 1) return; const containerRect = document.getElementById('scene1-memories').getBoundingClientRect(); lineConnections.forEach(pair => { const mem1 = document.querySelector('.memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+        function selectMemory(memoryId) { deselectAllMemories(); scene1State.activeMemory = memoryId; const memoryEl = document.querySelector('.memory-item[data-memory="' + memoryId + '"]'); if (memoryEl) memoryEl.classList.add('active'); console.log('[Game] Selected Memory ' + memoryId); }
+        function deselectAllMemories() { scene1State.activeMemory = null; elements.memoryItems.forEach(item => item.classList.remove('active')); }
+        function lockMemory() { if (!scene1State.activeMemory) return; const id = scene1State.activeMemory; scene1State.memories[id].locked = true; const el = document.querySelector('.memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene1State.activeMemory = null; console.log('[Game] Memory ' + id + ' locked'); }
+        function updateMemoryTransform(el, x, y, zoom) { el.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + zoom + ')'; }
+        function resetViewport() { scene1State.activeMemory = null; scene1State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false}, 5: {x:0,y:0,zoom:1,locked:false} }; elements.memoryItems.forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg) elements.linesSvg.innerHTML = ''; }
+        function gameLoop() { if (currentState !== STATE.MAIN) return; if (currentScene === 1 && scene1State.activeMemory) { const memoryId = scene1State.activeMemory; const memory = scene1State.memories[memoryId]; if (!memory.locked) { const speed = 1.25; let moved = false; if (keys.w) { memory.y -= speed; moved = true; } if (keys.s) { memory.y += speed; moved = true; } if (keys.a) { memory.x -= speed; moved = true; } if (keys.d) { memory.x += speed; moved = true; } if (moved) { const el = document.querySelector('.memory-item[data-memory="' + memoryId + '"]'); if (el) { updateMemoryTransform(el, memory.x, memory.y, memory.zoom); updateLines(); } } } } requestAnimationFrame(gameLoop); }
+        function handleInput(e) { if (e.target === elements.langSwitch || isTransitioning) return; switch (currentState) { case STATE.PROFILE: transitionToProtocol(); break; case STATE.PROTOCOL: transitionToMain(); break; } }
+        document.addEventListener('keydown', handleInput);
+        document.addEventListener('click', handleInput);
+        document.addEventListener('keydown', (e) => { if (currentState !== STATE.MAIN) return; if (e.key === 'Escape') { returnToProfile(); return; } if (currentScene === 1) { if (e.key === 'F1') { e.preventDefault(); selectMemory(1); return; } else if (e.key === 'F2') { e.preventDefault(); selectMemory(2); return; } else if (e.key === 'F3') { e.preventDefault(); selectMemory(3); return; } else if (e.key === 'F4') { e.preventDefault(); selectMemory(4); return; } else if (e.key === 'F5') { e.preventDefault(); selectMemory(5); return; } else if (e.key === 'Enter') { e.preventDefault(); lockMemory(); return; } } const key = e.key.toLowerCase(); if (keys.hasOwnProperty(key) && !keys[key]) keys[key] = true; });
+        document.addEventListener('keyup', (e) => { const key = e.key.toLowerCase(); if (keys.hasOwnProperty(key)) keys[key] = false; });
+        document.addEventListener('wheel', (e) => { if (currentState !== STATE.MAIN || currentScene !== 1) return; if (!scene1State.activeMemory) return; const memoryId = scene1State.activeMemory; const memory = scene1State.memories[memoryId]; if (memory.locked) return; const zoomSpeed = 0.0125; const direction = e.deltaY \u003c 0 ? 1 : -1; const newZoom = memory.zoom + (direction * zoomSpeed); memory.zoom = Math.max(0.1, Math.min(5, newZoom)); const el = document.querySelector('.memory-item[data-memory="' + memoryId + '"]'); if (el) { updateMemoryTransform(el, memory.x, memory.y, memory.zoom); updateLines(); } }, { passive: true });
+        elements.progressDots.forEach(dot => { dot.addEventListener('click', (e) => { e.stopPropagation(); switchScene(parseInt(dot.dataset.scene)); }); });
+        elements.progressTrack.addEventListener('click', (e) => { if (currentState !== STATE.MAIN) return; const rect = elements.progressTrack.getBoundingClientRect(); const sceneNum = Math.round(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * 5) + 1; switchScene(sceneNum); });
+        elements.escExit.addEventListener('click', (e) => { e.stopPropagation(); returnToProfile(); });
+        console.log('[Portfolio] System initialized');
+        console.log('[Portfolio] Scene 1: 5 memories with connections');
+    </script>
+</body>
+</html>

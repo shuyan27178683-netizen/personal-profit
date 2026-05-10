@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | 作品集</title>
+
+    <!-- Fonts: 青柳隶书 + Marcellus -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Aoyagi Reisho';
+            src: url('https://chinese-font.netlify.app/packages/aoyagireisyosimo2/dist/%E9%9D%92%E6%9F%B3%E8%BE%BA%E6%9B%B8%E4%BD%93/result.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        /* 备用字体：霞鹜文楷 */
+        @font-face {
+            font-family: 'LXGW WenKai';
+            src: url('https://chinese-font.netlify.app/packages/lxgwwenkai/dist/LXGWWenKai-Regular/result.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+
+    <style>
+        /* ========================================
+           CSS RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.9);
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --accent-gold: #c9a961;
+            --bg-overlay: rgba(0, 0, 0, 0.4);
+            --font-cn: 'Aoyagi Reisho', 'LXGW WenKai', 'STKaiti', 'KaiTi', serif;
+            --font-en: 'Marcellus', 'Times New Roman', serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-cn);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Background Image */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            background-image: url('引导页/2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.9) contrast(0.95);
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background: radial-gradient(ellipse at center, transparent 0%, transparent 60%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-en);
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .lang-switch:hover { opacity: 0.7; }
+
+        /* ========================================
+           STAGE 1: TARGET PROFILE
+           ======================================== */
+        #stage-profile {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .profile-container {
+            display: flex;
+            gap: 60px;
+            width: 85vw;
+            max-width: 1200px;
+            height: auto;
+            max-height: 75vh;
+            padding: 40px;
+            background: transparent;
+            border: none;
+        }
+
+        .profile-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-name {
+            font-family: var(--font-cn);
+            font-size: 28px;
+            letter-spacing: 8px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .profile-name-en {
+            font-family: var(--font-en);
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .profile-section { line-height: 2.2; }
+
+        .profile-section-title {
+            font-family: var(--font-cn);
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            border: none;
+        }
+
+        .profile-content {
+            font-family: var(--font-cn);
+            font-size: 14px;
+            line-height: 2.4;
+            color: var(--text-secondary);
+            text-align: justify;
+        }
+
+        .profile-projects {
+            list-style: none;
+            font-family: var(--font-cn);
+            font-size: 13px;
+            line-height: 2.6;
+            color: var(--text-secondary);
+        }
+
+        .profile-projects li { position: relative; padding-left: 0; }
+
+        .profile-image-wrapper {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: top right;
+            filter: none;
+        }
+
+        /* ========================================
+           STAGE 2: NAVIGATION PROTOCOL
+           ======================================== */
+        #stage-protocol {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .protocol-container {
+            text-align: center;
+            padding: 40px 60px;
+            background: transparent;
+            border: none;
+            max-width: 600px;
+        }
+
+        .protocol-list { list-style: none; text-align: center; }
+
+        .protocol-item {
+            font-family: var(--font-cn);
+            font-size: 16px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .protocol-item:last-child { margin-bottom: 0; }
+
+        .protocol-item .key {
+            font-family: var(--font-en);
+            display: inline-block;
+            min-width: 100px;
+            margin-right: 15px;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        /* ========================================
+           STAGE 3: BRAIN DANCE MAIN
+           ======================================== */
+        #braindance-main {
+            position: fixed;
+            inset: 0;
+            display: none;
+            background: #1a1a2e;
+            z-index: 300;
+            overflow: hidden;
+        }
+
+        /* ESC Exit Button */
+        .esc-exit {
+            position: fixed;
+            top: 70px;
+            left: 30px;
+            z-index: 1001;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            font-family: var(--font-cn);
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .esc-exit:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Stage 3 Background Image */
+        .stage3-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-image: url('场景页/替换背景页/1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        /* Scene Container */
+        .scene-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scene-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Scene - Individual scenes */
+        .scene {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            overflow: hidden;
+        }
+
+        .scene.active { opacity: 1; }
+
+        /* Scene 1: Memory Images Container */
+        .scene-memories {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SVG Lines Container */
+        .lines-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .memory-line {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 1;
+            fill: none;
+            transition: stroke 0.3s ease, stroke-width 0.3s ease;
+            cursor: pointer;
+            pointer-events: stroke;
+        }
+
+        .memory-line:hover,
+        .memory-line.highlight {
+            stroke: rgba(255, 255, 255, 0.9);
+            stroke-width: 2;
+        }
+
+        /* Line hover detection area */
+        .line-hit-area {
+            stroke: transparent;
+            stroke-width: 15;
+            fill: none;
+            cursor: pointer;
+            pointer-events: stroke;
+        }
+
+        /* Memory Item */
+        .memory-item {
+            position: absolute;
+            width: 15vw;
+            height: 15vw;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .memory-item .memory-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.8;
+            pointer-events: none;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .memory-item.interactive-hover .memory-image {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+        }
+
+        .memory-item.interaction-disabled {
+            pointer-events: none;
+        }
+
+        .memory-item.active {
+            z-index: 100;
+        }
+
+        .memory-item.active .memory-image {
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+        }
+
+        .memory-item.locked .memory-image {
+            filter: none;
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.8;
+        }
+
+        /* Memory Number Label - Inside image using percentage */
+        .memory-number {
+            position: absolute;
+            bottom: 15%;
+            right: 15%;
+            font-family: var(--font-en);
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Scene 2-6 - Placeholder for future content */
+        .scene-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scene-2 { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .scene-3 { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+        .scene-4 { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+        .scene-5 { background: linear-gradient(135deg, #3d2b56 0%, #b06ab3 100%); }
+        /* Scene 6 Text Styles */
+        .scene-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 0 15%;
+            text-align: center;
+        }
+
+        .scene-quote {
+            font-family: var(--font-cn);
+            font-size: 18px;
+            line-height: 2;
+            color: #ffffff;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+
+        .scene-author {
+            font-family: var(--font-cn);
+            font-size: 14px;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .lang-en .scene-quote {
+            font-family: var(--font-en);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .lang-en .scene-author {
+            font-family: var(--font-en);
+            font-size: 13px;
+        }
+
+        .scene-label {
+            font-family: var(--font-en);
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 8px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 60%;
+            max-width: 800px;
+        }
+
+        .progress-track {
+            position: relative;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            pointer-events: none;
+        }
+
+        .progress-dots {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .progress-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .progress-dot:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .dot-label {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-cn);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            white-space: nowrap;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .dot-label .dot-main {
+            font-family: var(--font-cn);
+        }
+
+        .dot-label .dot-sub {
+            font-family: var(--font-en);
+            font-size: 10px;
+        }
+
+        .progress-dot:hover .dot-label,
+        .progress-dot.active .dot-label { opacity: 1; }
+
+        .progress-dot:nth-child(1) .dot-label { opacity: 1; }
+
+        /* Control Hint */
+        .control-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            font-family: var(--font-cn);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .control-hint.visible { opacity: 1; }
+
+        /* Bottom Prompt */
+        .bottom-prompt {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            letter-spacing: 4px;
+            z-index: 500;
+            text-align: center;
+            white-space: nowrap;
+            color: var(--text-muted);
+        }
+
+        .lang-en .bottom-prompt {
+            font-family: var(--font-en);
+            letter-spacing: 3px;
+        }
+
+        .lang-cn .bottom-prompt {
+            font-family: var(--font-cn);
+            letter-spacing: 6px;
+        }
+
+        /* Fade animations */
+        .fade-out-slow { animation: fadeOutSlow 1s ease-out forwards; }
+        @keyframes fadeOutSlow { from { opacity: 1; } to { opacity: 0; } }
+
+        .fade-in-slow { animation: fadeInSlow 1s ease-out forwards; }
+        @keyframes fadeInSlow { from { opacity: 0; } to { opacity: 1; } }
+
+        .stage-fade-out { animation: stageFadeOut 1s ease-out forwards; }
+        @keyframes stageFadeOut { to { opacity: 0; } }
+
+        .hidden { display: none !important; }
+
+        /* ========================================
+           INTERACTION MODAL STYLES
+           ======================================== */
+        .interaction-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .interaction-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .interaction-modal {
+            width: 40vw;
+            height: 40vh;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            display: flex;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .interaction-modal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('场景页/窗口肌理页/1.png');
+            background-size: cover;
+            background-position: center;
+            mix-blend-mode: multiply;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 8px;
+        }
+
+        .interaction-modal-overlay.active .interaction-modal {
+            transform: scale(1);
+        }
+
+        /* Left side - Titles (20%) */
+        .modal-titles {
+            width: 20%;
+            background: rgba(0, 0, 0, 0.05);
+            border-right: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 10px;
+            gap: 10px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-title-item {
+            padding: 10px 12px;
+            font-family: var(--font-cn);
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            text-align: center;
+            white-space: normal;
+            overflow: visible;
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .modal-title-item:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-title-item.active {
+            background: rgba(0, 0, 0, 0.2);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Right side - Content (80%) */
+        .modal-content {
+            width: 80%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Custom scrollbar styles for modal */
+        .modal-titles::-webkit-scrollbar,
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-titles::-webkit-scrollbar-track,
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+        }
+
+        .modal-titles::-webkit-scrollbar-thumb,
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        .modal-titles::-webkit-scrollbar-thumb:hover,
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-work-image {
+            width: 100%;
+            max-height: 50%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .modal-work-description {
+            font-family: var(--font-cn);
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            flex: 1;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            z-index: 3;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* ========================================
+           IMAGE ZOOM MODAL STYLES
+           ======================================== */
+        .image-zoom-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .image-zoom-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .image-zoom-img {
+            max-width: 30vw;
+            max-height: 30vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .image-zoom-overlay.active .image-zoom-img {
+            transform: scale(1);
+        }
+
+        .image-zoom-close-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 3001;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .image-zoom-overlay.active .image-zoom-close-btn {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .image-zoom-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.1);
+        }
+        body.lang-en { font-family: var(--font-en); }
+        body.lang-en .profile-name {
+            font-family: var(--font-en);
+            letter-spacing: 4px;
+        }
+        body.lang-en .profile-section-title {
+            font-family: var(--font-en);
+            letter-spacing: 3px;
+        }
+        body.lang-en .profile-content,
+        body.lang-en .profile-projects {
+            font-family: var(--font-en);
+            line-height: 2;
+        }
+    </style>
+</head>
+<body class="lang-cn">
+    <!-- Background Image -->
+    <div class="bg-image"></div>
+    <div class="vignette"></div>
+
+    <!-- Language Switcher -->
+    <button class="lang-switch" id="lang-switch">【EN/中文】</button>
+
+    <!-- Interaction Modal -->
+    <div class="interaction-modal-overlay" id="interaction-modal">
+        <div class="interaction-modal">
+            <button class="modal-close-btn" id="modal-close">&times;</button>
+            <div class="modal-titles" id="modal-titles">
+                <!-- Title items will be generated dynamically -->
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Content will be generated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div class="image-zoom-overlay" id="image-zoom-modal">
+        <button class="image-zoom-close-btn" id="image-zoom-close">&times;</button>
+        <img class="image-zoom-img" id="image-zoom-img" src="" alt="Zoomed Image">
+    </div>
+
+    <!-- ========================================
+         STAGE 1: TARGET PROFILE
+         ======================================== -->
+    <div id="stage-profile">
+        <div class="profile-container">
+            <div class="profile-text">
+                <div>
+                    <h1 class="profile-name" id="profile-name">钟林君</h1>
+                    <div class="profile-name-en" id="profile-name-en">Linjun Zhong</div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title" id="bio-title">个人简介</h2>
+                    <p class="profile-content" id="bio-content">
+                        通过行为实践、社会调查、研究实验等方法聚焦于当代社会语境下身份关系的研究；以录像、行为、装置、人工智能技术等媒介进行艺术创作，思考人与人、人与社会、人与自然、人与信仰、人与虚拟对象等不同关系之间存在的身份场域。
+                    </p>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title" id="projects-title">实践经历</h2>
+                    <ul class="profile-projects" id="projects-list">
+                        <li>CONVERSE店铺设计合作项目</li>
+                        <li>CONVERSE创想计划</li>
+                        <li>车墩影视基地上海电影节</li>
+                        <li>深圳市海上艺术中心设计合作</li>
+                        <li>浙江省宁波市鄞江古镇文旅改造项目</li>
+                        <li>2023 "火星潮流艺术节"，武汉</li>
+                        <li>2024 "平行时空AIGC艺术展"，王小慧美术馆，上海</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="profile-image-wrapper">
+                <div class="profile-image-container">
+                    <img src="引导页/1.png" alt="Portrait" class="profile-image" id="profile-avatar" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-prompt" id="prompt1">按任意键继续</div>
+    </div>
+
+    <!-- ========================================
+         STAGE 2: NAVIGATION PROTOCOL
+         ======================================== -->
+    <div id="stage-protocol">
+        <div class="protocol-container">
+            <ul class="protocol-list">
+                <li class="protocol-item">
+                    <span class="key" id="key-scroll">[ 滚轮 ]</span>
+                    <span id="control-scroll">锚定鼠标位置缩放画面</span>
+                </li>
+                <li class="protocol-item">
+                    <span class="key" id="key-wasd">[ W A S D ]</span>
+                    <span id="control-wasd">控制画面视口的上/左/下/右移动</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bottom-prompt" id="prompt2">按任意键继续</div>
+    </div>
+
+    <!-- ========================================
+         STAGE 3: MAIN INTERFACE
+         ======================================== -->
+    <div id="braindance-main">
+        <!-- Stage 3 Background Image -->
+        <div class="stage3-bg"></div>
+
+        <!-- ESC Exit Button -->
+        <button class="esc-exit" id="esc-exit">【esc退出】</button>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-track" id="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-dots" id="progress-dots">
+                    <div class="progress-dot active" data-scene="1">
+                        <span class="dot-label">记忆之前</span>
+                    </div>
+                    <div class="progress-dot" data-scene="2">
+                        <span class="dot-label" id="scene2-dot-label">
+                            <span class="dot-main" id="scene2-main">志怪</span>
+                            <span class="dot-sub">2023-2024</span>
+                        </span>
+                    </div>
+                    <div class="progress-dot" data-scene="3">
+                        <span class="dot-label" id="scene3-dot-label">
+                            <span class="dot-main" id="scene3-main">亲水性</span>
+                            <span class="dot-sub">2024-2025</span>
+                        </span>
+                    </div>
+                    <div class="progress-dot" data-scene="4">
+                        <span class="dot-label" id="scene4-dot-label">
+                            <span class="dot-main" id="scene4-main">行走</span>
+                            <span class="dot-sub">2024-2025</span>
+                        </span>
+                    </div>
+                    <div class="progress-dot" data-scene="5">
+                        <span class="dot-label" id="scene5-dot-label">
+                            <span class="dot-main" id="scene5-main">观看</span>
+                            <span class="dot-sub">2025</span>
+                        </span>
+                    </div>
+                    <div class="progress-dot" data-scene="6">
+                        <span class="dot-label" id="scene6-dot-label">
+                            <span class="dot-main" id="scene6-main">记忆之后</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Hint -->
+        <div class="control-hint" id="control-hint">
+            F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置
+        </div>
+
+        <!-- Scene Container -->
+        <div class="scene-container">
+            <div class="scene-viewport" id="scene-viewport">
+                <!-- Scene 1: Memories -->
+                <div class="scene active" data-scene="1">
+                    <div class="scene-memories" id="scene1-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 -->
+                        <div class="memory-item" data-memory="1" style="left: 10%; top: 15%;">
+                            <img src="场景页/1/1.png" alt="Memory 1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 -->
+                        <div class="memory-item" data-memory="2" style="left: 55%; top: 10%;">
+                            <img src="场景页/1/2.jpg" alt="Memory 2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                        <!-- Memory 3 -->
+                        <div class="memory-item" data-memory="3" style="left: 25%; top: 50%;">
+                            <img src="场景页/1/3.jpg" alt="Memory 3" class="memory-image">
+                            <span class="memory-number">3</span>
+                        </div>
+                        <!-- Memory 4 -->
+                        <div class="memory-item" data-memory="4" style="left: 65%; top: 45%;">
+                            <img src="场景页/1/4.jpg" alt="Memory 4" class="memory-image">
+                            <span class="memory-number">4</span>
+                        </div>
+                        <!-- Memory 5 -->
+                        <div class="memory-item" data-memory="5" style="left: 40%; top: 25%;">
+                            <img src="场景页/1/5.png" alt="Memory 5" class="memory-image">
+                            <span class="memory-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 2: 4 Memories -->
+                <div class="scene" data-scene="2">
+                    <div class="scene-memories" id="scene2-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg-2">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 -->
+                        <div class="memory-item scene2-memory" data-memory="1" data-scene="2" style="left: 12%; top: 18%;">
+                            <img src="场景页/2/1.jpg" alt="场景二-记忆1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 -->
+                        <div class="memory-item scene2-memory" data-memory="2" data-scene="2" style="left: 58%; top: 12%;">
+                            <img src="场景页/2/2.jpg" alt="场景二-记忆2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                        <!-- Memory 3 -->
+                        <div class="memory-item scene2-memory" data-memory="3" data-scene="2" style="left: 22%; top: 55%;">
+                            <img src="场景页/2/3.jpg" alt="场景二-记忆3" class="memory-image">
+                            <span class="memory-number">3</span>
+                        </div>
+                        <!-- Memory 4 -->
+                        <div class="memory-item scene2-memory" data-memory="4" data-scene="2" style="left: 62%; top: 48%;">
+                            <img src="场景页/2/4.jpg" alt="场景二-记忆4" class="memory-image">
+                            <span class="memory-number">4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 3: 3 Memories (Triangle Layout) -->
+                <div class="scene" data-scene="3">
+                    <div class="scene-memories" id="scene3-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg-3">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 (Top) -->
+                        <div class="memory-item scene3-memory" data-memory="1" data-scene="3" style="left: 42%; top: 10%;">
+                            <img src="场景页/3/1.jpg" alt="场景三-记忆1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 (Bottom Left) -->
+                        <div class="memory-item scene3-memory" data-memory="2" data-scene="3" style="left: 18%; top: 55%;">
+                            <img src="场景页/3/2.jpg" alt="场景三-记忆2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                        <!-- Memory 3 (Bottom Right) -->
+                        <div class="memory-item scene3-memory" data-memory="3" data-scene="3" style="left: 66%; top: 55%;">
+                            <img src="场景页/3/3.jpg" alt="场景三-记忆3" class="memory-image">
+                            <span class="memory-number">3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 4: 2 Memories (Horizontal Layout) -->
+                <div class="scene" data-scene="4">
+                    <div class="scene-memories" id="scene4-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg-4">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 (Left) -->
+                        <div class="memory-item scene4-memory" data-memory="1" data-scene="4" style="left: 25%; top: 35%;">
+                            <img src="场景页/4/1.jpg" alt="场景四-记忆1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 (Right) -->
+                        <div class="memory-item scene4-memory" data-memory="2" data-scene="4" style="left: 60%; top: 35%;">
+                            <img src="场景页/4/2.JPG" alt="场景四-记忆2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 5: 2 Memories (Horizontal Layout) -->
+                <div class="scene" data-scene="5">
+                    <div class="scene-memories" id="scene5-memories">
+                        <!-- SVG Lines Layer -->
+                        <svg class="lines-svg" id="lines-svg-5">
+                            <!-- Lines will be generated by JavaScript -->
+                        </svg>
+
+                        <!-- Memory 1 (Left) -->
+                        <div class="memory-item scene5-memory" data-memory="1" data-scene="5" style="left: 25%; top: 35%;">
+                            <img src="场景页/5/1.jpg" alt="场景五-记忆1" class="memory-image">
+                            <span class="memory-number">1</span>
+                        </div>
+                        <!-- Memory 2 (Right) -->
+                        <div class="memory-item scene5-memory" data-memory="2" data-scene="5" style="left: 60%; top: 35%;">
+                            <img src="场景页/5/2.jpg" alt="场景五-记忆2" class="memory-image">
+                            <span class="memory-number">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scene 6: Text Only -->
+                <div class="scene scene-6" data-scene="6">
+                    <div class="scene-text-container">
+                        <p class="scene-quote" id="scene6-quote">我们就是我们的记忆，是一座由不断变换的形状构成的虚幻博物馆，一堆破碎的镜子。</p>
+                        <p class="scene-author" id="scene6-author">—— 豪尔赫·路易斯·博尔赫斯</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        console.log("[Debug] JavaScript starting...");
+        // I18N
+        const TRANSLATIONS = {
+            zh: { langButton: '【EN/中文】', name: '钟林君', nameEn: 'Linjun Zhong', bioTitle: '个人简介', bioContent: '通过行为实践、社会调查、研究实验等方法聚焦于当代社会语境下身份关系的研究；以录像、行为、装置、人工智能技术等媒介进行艺术创作，思考人与人、人与社会、人与自然、人与信仰、人与虚拟对象等不同关系之间存在的身份场域。', projectsTitle: '实践经历', projects: ['CONVERSE店铺设计合作项目', 'CONVERSE创想计划', '车墩影视基地上海电影节', '深圳市海上艺术中心设计合作', '浙江省宁波市鄞江古镇文旅改造项目', '2023 "火星潮流艺术节"，武汉', '2024 "平行时空AIGC艺术展"，王小慧美术馆，上海'], prompt1: '按任意键继续', prompt2: '按任意键继续', keyScroll: '[ 滚轮 ]', keyWASD: '[ W A S D ]', controlScroll: '锚定鼠标位置缩放画面', controlWASD: '控制画面视口的上/左/下/右移动', dotLabels: ['记忆之前', '2', '3', '4', '5', '6'], controlHint: 'F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', controlHintScene1: 'F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', controlHintScene2: 'F1-F4 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', controlHintScene3: 'F1-F3 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', controlHintScene4: 'F1-F2 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', controlHintScene5: 'F1-F2 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置', scene2Title: '志怪', scene3Title: '亲水性', scene4Title: '行走', scene5Title: '观看', scene6Title: '记忆之后', scene6Quote: '我们就是我们的记忆，是一座由不断变换的形状构成的虚幻博物馆，一堆破碎的镜子。', scene6Author: '—— 豪尔赫·路易斯·博尔赫斯' },
+            en: { langButton: '【中文/EN】', name: 'Linjun Zhong', nameEn: '', bioTitle: 'Personal Bio', bioContent: 'Focusing on identity relationships in contemporary social contexts through behavioral practice, social investigation, and research experiments; creating art through video, performance, installation, and AI technologies, exploring identity fields between people and society, nature, faith, and virtual objects.', projectsTitle: 'Selected Projects', projects: ['CONVERSE Store Design Collaboration', 'CONVERSE Creative Program', 'Chedun Film Studio - Shanghai Film Festival', 'Shenzhen Maritime Art Center Design Collaboration', 'Zhejiang Ningbo Yinjiang Ancient Town Renovation', '2023 "Mars Trend Art Festival", Wuhan', '2024 "Parallel Space AIGC Art Exhibition", Wang Xiaohui Art Museum, Shanghai'], prompt1: 'Press any key to continue', prompt2: 'Press any key to continue', keyScroll: '[ SCROLL ]', keyWASD: '[ W A S D ]', controlScroll: 'Zoom in/out from cursor position', controlWASD: 'Pan viewport Up/Left/Down/Right', dotLabels: ['Before Memory', '2', '3', '4', '5', '6'], controlHint: 'F1-F5 Select Memory | WASD Move | Scroll Zoom | Enter Lock', controlHintScene1: 'F1-F5 Select Memory | WASD Move | Scroll Zoom | Enter Lock', controlHintScene2: 'F1-F4 Select Memory | WASD Move | Scroll Zoom | Enter Lock', controlHintScene3: 'F1-F3 Select Memory | WASD Move | Scroll Zoom | Enter Lock', controlHintScene4: 'F1-F2 Select Memory | WASD Move | Scroll Zoom | Enter Lock', controlHintScene5: 'F1-F2 Select Memory | WASD Move | Scroll Zoom | Enter Lock', scene2Title: 'Relishing the Anomalous', scene3Title: 'Hydrophilicity', scene4Title: 'Peripatetic', scene5Title: 'Beholding', scene6Title: 'After Memory', scene6Quote: 'We are our memory, we are that chimerical museum of shifting shapes, that pile of broken mirrors.', scene6Author: '— Jorge Luis Borges' }
+        };
+        let currentLang = "zh";
+        console.log("[Debug] Script loaded");
+        const STATE = { PROFILE: 1, PROTOCOL: 2, MAIN: 3 };
+        let currentState = STATE.PROFILE, isTransitioning = false, currentScene = 1;
+
+        // Modal state variables (must be defined before functions that use them)
+        let currentModalData = null;
+        let currentContentIndex = 0;
+
+        // Scene 1 State (5 memories)
+        const scene1State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false}, 5: {x:0,y:0,zoom:1,locked:false} } };
+        const scene1LineConnections = [[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]];
+
+        // Scene 2 State (4 memories)
+        const scene2State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false} } };
+        const scene2LineConnections = [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
+
+        // Scene 3 State (3 memories)
+        const scene3State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false} } };
+        const scene3LineConnections = [[1,2],[1,3],[2,3]];
+
+        // Scene 4 State (2 memories)
+        const scene4State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false} } };
+        const scene4LineConnections = [[1,2]];
+
+        // Scene 5 State (2 memories)
+        const scene5State = { activeMemory: null, memories: { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false} } };
+        const scene5LineConnections = [[1,2]];
+
+        // Interaction State Management
+        const interactionState = {
+            scene1: { enabled: false, linesHighlighted: false },
+            scene2: { enabled: false, linesHighlighted: false },
+            scene3: { enabled: false, linesHighlighted: false },
+            scene4: { enabled: false, linesHighlighted: false },
+            scene5: { enabled: false, linesHighlighted: false }
+        };
+
+        // Modal Content Data Structure (placeholder for future content)
+        const modalContentData = {
+            // Scene 1 - Memory interactions
+            'scene1-memory1': {
+                titles: { zh: ['记忆1'], en: ['Memory 1'] },
+                contents: {
+                    zh: [{ image: '场景页/1/1.png', description: '童年场域：南郊公园。草坪、溜冰场、摩天轮与溪流，混杂着糖画摊与烧烤人群。两年前，我重返这一现场，试图将这些固化的空间记忆重新提取，并进行一次个人化的审视与编辑。' }],
+                    en: [{ image: '场景页/1/1.png', description: 'Childhood site: Nanjiao Park. Lawn, skating rink, Ferris wheel, and stream, intersected by a sugar painting stall and a barbecue crowd. Two years ago, I returned to this site, attempting to extract and personally re-edit these solidified spatial memories.' }]
+                }
+            },
+            'scene1-memory2': {
+                titles: { zh: ['记忆2'], en: ['Memory 2'] },
+                contents: {
+                    zh: [{ image: '场景页/1/2.jpg', description: '路径场域：蝴蝶谷。两小时的物理行进。记忆中的原生空间呈开放态，但我倾向于接受对该场域的重新编辑：逼仄、空灵。顶部投射的光束与阵发性的重鼓。' }],
+                    en: [{ image: '场景页/1/2.jpg', description: 'Path site: Butterfly Valley. A two-hour physical progression. The original spatial memory presented an open state, yet I favor this re-edited site: compressed, ethereal. The descending light beams and the percussive heavy drums establish the absolute coordinates of this reconstructed space.' }]
+                }
+            },
+            'scene1-memory3': {
+                titles: { zh: ['记忆3'], en: ['Memory 3'] },
+                contents: {
+                    zh: [{ image: '场景页/1/3.jpg', description: '场域原型：学校的开放空间。在此，我提取了初识他的记忆档案：那是我第一次与陌生人建立沟通。重新审视这一现场：连接的行为是成功的，但置身其中的体验却极为复杂。' }],
+                    en: [{ image: '场景页/1/3.jpg', description: 'Original site: An open space at school. Here, I extracted the memory archive of first meeting him: it was my initial communication with a stranger. Re-examining this scene: the act of connection was successful, but the underlying experience was highly complex.' }]
+                }
+            },
+            'scene1-memory4': {
+                titles: { zh: ['记忆4'], en: ['Memory 4'] },
+                contents: {
+                    zh: [{ image: '场景页/1/4.jpg', description: '起始场域：佘山。在我的个人档案中，这一坐标构成了双重起点。它既是我第一次艺术实践的出发点，也标记着我第一次设计实践的开端。' }],
+                    en: [{ image: '场景页/1/4.jpg', description: 'Starting site: Sheshan. In my personal archive, this coordinate constitutes a dual starting point. It serves as both the point of departure for my first artistic practice and the beginning of my first design practice.' }]
+                }
+            },
+            'scene1-memory5': {
+                titles: { zh: ['记忆5'], en: ['Memory 5'] },
+                contents: {
+                    zh: [{ image: '场景页/1/5.png', description: '场域名称：十四间房。其具体的地理坐标已被我遗忘。这段记忆档案中叠加了大量熬夜的时间。重新提取这一现场的感知，最令人着迷的核心，是午夜时分的微醺状态。' }],
+                    en: [{ image: '场景页/1/5.png', description: 'Site name: Fourteen Rooms. Its specific geographic coordinates have been forgotten. This memory archive layers extensive late-night hours. Extracting the perception of this scene, the core fascination remains the state of slight intoxication at midnight.' }]
+                }
+            },
+            'scene1-lines': {
+                titles: { zh: ['无法加载....'], en: ['Unable to load....'] },
+                contents: {
+                    zh: [{ image: '', description: '记忆机制：自我凝视后的选择行为。在这一筛选过程中，这段特定的档案被我做了暂时性的抛弃与封存处理。' }],
+                    en: [{ image: '', description: 'Mechanism of memory: An act of selection following self-gazing. During this screening process, this specific archive was temporarily abandoned and sealed.' }]
+                }
+            },
+            // Scene 2
+            'scene2-memory1': {
+                titles: { zh: ['记忆1'], en: ['Memory 1'] },
+                contents: {
+                    zh: [{ image: '场景页/2/1.jpg', description: '潜意识场域：发烧时的梦境。空间坐标为绝对的黑暗。在这段视觉档案中，一个正方体与一个小球呈现出无限繁殖与生长的态势，直至填满全部的物理边界。提取我置身于这一现场的感知：是对绝对压迫与空间挤压的恐惧。' }],
+                    en: [{ image: '场景页/2/1.jpg', description: 'Subconscious site: A fever-induced dream. The spatial coordinates are absolute darkness. In this visual archive, a cube and a small sphere multiply and grow infinitely until they fill the entire physical boundary. Extracting my perception of being within this scene: it is the fear of absolute oppression and spatial compression.' }]
+                }
+            },
+            'scene2-memory2': {
+                titles: { zh: ['记忆2'], en: ['Memory 2'] },
+                contents: {
+                    zh: [{ image: '场景页/2/2.jpg', description: '概念场域：新生与死亡。两者构成了一种永恒的结构性冲突。提取我的经验档案：我无法在单一的时间切片内，同时直面这两种并置的极端生命现场。' }],
+                    en: [{ image: '场景页/2/2.jpg', description: 'Conceptual site: Birth and death. The two constitute a perpetual structural conflict. Extracting my empirical archive: I am unable to confront these two juxtaposed, extreme scenes of life simultaneously within a single temporal slice.' }]
+                }
+            },
+            'scene2-memory3': {
+                titles: { zh: ['记忆3'], en: ['Memory 3'] },
+                contents: {
+                    zh: [{ image: '场景页/2/3.jpg', description: '意识结构：非均匀的内部填充。我将人的思维视作枕头内的棉絮。审视这一认知场域：其一端处于高密度的充实体状态，另一端则呈现出无规则的发散与游离。' }],
+                    en: [{ image: '场景页/2/3.jpg', description: 'Cognitive structure: Non-uniform internal filling. I conceptualize human thought as the cotton batting within a pillow. Examining this cognitive site: one end exists in a state of high-density fullness, while the other exhibits irregular divergence and wandering.' }]
+                }
+            },
+            'scene2-memory4': {
+                titles: { zh: ['记忆4'], en: ['Memory 4'] },
+                contents: {
+                    zh: [{ image: '场景页/2/4.jpg', description: '认知基准：感知。我始终确信其作为判断标尺的绝对有效性。在我的观念框架中，它被具象化为一条线性的连接介质，精准地缝合了"昨日"与"明日"这两个分立的时间场域。' }],
+                    en: [{ image: '场景页/2/4.jpg', description: 'Cognitive baseline: Perception. I consistently affirm its absolute validity as a metric of judgment. Within my conceptual framework, it is materialized as a linear connective medium, precisely suturing the disjointed temporal sites of "yesterday" and "tomorrow."' }]
+                }
+            },
+            'scene2-lines': {
+                titles: {
+                    zh: ['序言', '《腑》', '《迴》', '《棔》', '《巍》', '《颙》', '《旌》', '《瘿》', '《蜞酴》', '《囩》', '《蚨》'],
+                    en: ['Prologue', 'FU', 'HUI', 'HUN', 'WEI', 'YONG', 'JING', 'YING', 'QI TU', 'YUN', 'FU']
+                },
+                contents: {
+                    zh: [
+                        { image: '', description: '人生实化曰魄，既生魄，阳曰魂。用物精多，则魂魄强。是以有精爽至于神明。匹夫匹妇强死，其魂魄犹能凭依于人，以为淫厉，况良宵......其用物也弘矣，其族又大，所凭厚矣，而强死，能为鬼，不亦宜乎！' },
+                        { image: '交互页/2/1.png', description: '系列数字绘画 2023-2024<br>藏器曰腑，精神魂志器也 . 瘿生，五百年成棔，千载成主器 .' },
+                        { image: '交互页/2/2.png', description: '系列数字绘画2023-2024<br>藏器曰迴，悬空挂壁，所近之声皆习，是为迴 .' },
+                        { image: '交互页/2/3.png', description: '系列数字绘画2023-2024<br>藏器曰棔，有形之躯，成积之魄.' },
+                        { image: '交互页/2/4.png', description: '系列数字绘画2023-2024<br>藏器曰巍，巍巍所护，为南山 . 无惧强，以身护弱 . 如遇强，伤则入生者腹 .' },
+                        { image: '交互页/2/5.png', description: '系列数字绘画2023-2024<br>藏器曰颙，体生百目，恶者无处遁 . 口可出大水，惩恶者 . 十恶不赦者，生风逐之 .' },
+                        { image: '交互页/2/6.png', description: '系列数字绘画2023-2024<br>藏器曰旌，体生须，须孕器，器奖善者。目为镜，警善者常自省。' },
+                        { image: '交互页/2/7.png', description: '系列数字绘画2023-2024<br>藏器曰瘿，众生千年后成瘿，腹可藏六腑 . 隐于雾 .' },
+                        { image: '交互页/2/8.png', description: '系列数字绘画2023-2024<br>藏器曰蜞酴，三首八臂，首三目 . 生骨翼，振翅千里 . 善笑，笑则生雾 . 雾凝露，露涂物，物去自返 .' },
+                        { image: '交互页/2/9.png', description: '系列数字绘画2023-2024<br>藏器曰囩，未临世时南无天，踏元伴云而降，始有雨 . 观其面者，死而复生 . 伴其之物，去而自返 .' },
+                        { image: '交互页/2/10.png', description: '系列数字绘画2023-2024<br>藏器曰蚨，生时南山现 . 拾目不可同开，脖如狮鬃，颈缠贯，耳串柒魂，面覆甲 .' }
+                    ],
+                    en: [
+                        { image: '', description: 'When human life first takes form, its physical essence is called Po (the Yin soul). Once the Po is formed, the vital energy that emerges is called Hun (the Yang soul). The more material essence one absorbs, the stronger their Hun and Po become. Thus, one\'s spirit can grow pure and radiant, even reaching the realm of the divine.<br>Even when ordinary men and women suffer violent deaths, their souls can still possess the living and manifest as malicious, vengeful spirits. How much more so for Liang Xiao... The worldly essence he consumed was vast, his clan was great, and the foundation he relied upon was profoundly deep. Having met a violent end, is it not entirely fitting that he is capable of manifesting as a formidable ghost!' },
+                        { image: '交互页/2/1.png', description: 'Series of Digital Paintings 2023–2024<br>The vessels of storage are called Fu; they are the receptacles for essence, spirit, soul, and will. When a Ying (abnormal growth) is born, it takes five hundred years for it to mature into a Hun (spirit-wood), and a thousand years to become a Master Vessel.' },
+                        { image: '交互页/2/2.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Hui. Suspended in mid-air and hung upon the wall, it absorbs and learns every sound that draws near. Thus, it is known as Hui.' },
+                        { image: '交互页/2/3.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Hun. It is a corporeal form, forged from the deep accumulation of Po (the Yin soul).' },
+                        { image: '交互页/2/4.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Wei. Its towering presence stands guard over the Southern Mountain. Fearing no power, it shields the weak with its own physical form. Yet, if confronted by a formidable foe and wounded, it will enter the abdomen of a living host.' },
+                        { image: '交互页/2/5.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Yong. A hundred eyes grow upon its form, leaving the wicked nowhere to hide. From its mouth, it can unleash sweeping floods to punish evildoers. As for those whose sins are utterly unforgivable, it conjures fierce winds to hunt them down.' },
+                        { image: '交互页/2/6.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Jing. Tendrils sprout from its form, gestating lesser vessels within them to reward the virtuous. Its eyes serve as mirrors, admonishing the good to engage in constant self-reflection.' },
+                        { image: '交互页/2/7.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Ying. After a millennium, all living beings transfigure into a Ying. Its abdomen can contain the six Fu (visceral vessels). It lurks concealed within the mist.' },
+                        { image: '交互页/2/8.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Qi Tu. It manifests with three heads and eight arms, each head bearing three eyes. Skeletal wings sprout from its form; a single beat carries it a thousand miles. It delights in laughter, and from its laughter, mist is born. This mist condenses into dew—anoint an object with it, and though the object departs, it shall always return of its own accord.' },
+                        { image: '交互页/2/9.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Yun. Before its advent into the world, the South knew no heavens. Treading upon primordial essence, it descended accompanied by clouds, and only then did rain come to be. Those who behold its face shall perish, only to be resurrected. As for the entities that accompany it, though they may depart, they shall always return of their own accord.' },
+                        { image: '交互页/2/10.png', description: 'Series of Digital Paintings 2023–2024<br>The vessel of storage is called Fu. Upon its birth, it manifests at the Southern Mountain. Its ten eyes must never open simultaneously. Its neck boasts a mane like that of a lion and is entwined with strings of ancient coins. Seven souls are threaded through its ears, and its face is concealed behind a mask of heavy armor.' }
+                    ]
+                }
+            },
+            // Scene 3
+            'scene3-memory1': {
+                titles: { zh: ['记忆1'], en: ['Memory 1'] },
+                contents: {
+                    zh: [{ image: '场景页/3/1.jpg', description: '行为机制：心理投射与规训。我观察到一种普遍倾向：人习惯于将对理想化客体的诉求，锚定于未知与宏大的叙事之中。审视这一行为模式：它呈现为一种仪式，是未知与宏大对主体意志所进行的一场规训仪式。' }],
+                    en: [{ image: '场景页/3/1.jpg', description: 'Behavioral mechanism: Psychological projection and discipline. I observe a universal tendency: humans incline to anchor their pursuit of idealized objects within unknown and grand narratives. Examining this behavioral pattern: it manifests as a ritual. In essence, it is a disciplinary ritual imposed upon the subject\'s will by the unknown and the grand.' }]
+                }
+            },
+            'scene3-memory2': {
+                titles: { zh: ['记忆2'], en: ['Memory 2'] },
+                contents: {
+                    zh: [{ image: '场景页/3/2.jpg', description: '感知机制：空间坐标与心理效用。山顶、日出时分、寺庙，构成了特定的物理与时间场域。我观察到一种感知上的不对等：在这些被赋权的现场发生的祈告行为，其感知效用显著大于去空间化的、随时发生的内部诉求。特定的场域锚定，放大了心理回馈的权重。' }],
+                    en: [{ image: '场景页/3/2.jpg', description: 'Perceptual mechanism: Spatial coordinates and psychological efficacy. Mountain peaks, sunrises, and temples constitute specific physical and temporal sites. I observe a perceptual asymmetry: the act of praying within these empowered scenes generates a perceived efficacy significantly greater than de-spatialized, omnipresent internal appeals. The specific spatial anchoring amplifies the weight of psychological feedback.' }]
+                }
+            },
+            'scene3-memory3': {
+                titles: { zh: ['记忆3'], en: ['Memory 3'] },
+                contents: {
+                    zh: [{ image: '场景页/3/3.jpg', description: '交互机制：主体与特定场域。两者间的互动呈现为一种隐性的债务关系。在这一契约框架内，我们被设定为交付人。而朝向这些空间坐标发生的物理行进，则构成了我们完成交付的具体行为路径。' }],
+                    en: [{ image: '场景页/3/3.jpg', description: 'Interaction mechanism: Subject and specific site. This interaction manifests as an implicit debt relationship. Within this contractual framework, we are designated as the deliverers. The physical progression toward these spatial coordinates constitutes our concrete act of delivery.' }]
+                }
+            },
+            'scene3-lines': {
+                titles: {
+                    zh: ['《山水债》', '《一方池》'],
+                    en: ['The Karma of Shan Shui', 'A Square Pool']
+                },
+                contents: {
+                    zh: [
+                        { image: '交互页/3/1.png', description: '12\'/2024-2025/7220p彩色12频录像(无声)<br>作品缘起于正月初五一次图像实验——将传统山水摄影与招财神符进行数码叠合，意外触发社交媒体场域中当代人对自然神性的集体回响。后续考据发现，自谢灵运"山水含清晖"至石涛"搜尽奇峰打草稿"，文人始终践行着与山水的精神缔约。现代认知科学印证了人类DNA中镌刻的亲水基因，这种本能冲动却在房贷、车贷、人情债的围剿中，沦为文明进程里的悬置乡愁。<br>取佛教"百八烦恼"之数，《山水债》拟分为十二月令、二十四节气、七十二候三个部分，构建三重时空债约体系。本作品为开篇十二月章，通过社交媒体以契约关系中等价交换的规则，有偿征集山水旅行中的经历与遗憾，遴选出十二处镌刻着集体记忆的地理坐标。经地方志考据与口述史采录，对每处景观的文字与历史进行研究，最终将山水拟作债权人，旅人化为债务方——那些未经的旅程、失约的日出、中途折返的朝圣，在此转化为需以精神履约的山水债务。' },
+                        { image: '交互页/3/2.png', description: '装置/2025/130cmX50cmX200cm<br>媒介：机械装置，螺纹钢，钢化玻璃，疏水性大气相白碳黑，墨水，清水<br>采用螺纹钢与玻璃，以工程中搭建地基的形式进行组合，构成装置底部。装置顶部的玻璃缸内以建筑材料"疏水性大气相白炭黑 "和水进行填充，通过对建筑材料的塑性，模拟山脉走向。机械装置向顶部玻璃缸中注入墨水，模拟起重机对地基的修筑。墨水滴入水中，在玻璃缸中形成一副山水画。以螺纹钢构建的工业骨骼与玻璃容器中的山水意象形成强对比，工业化的精准与水墨的随机渗透形成张力。<br>作品通过现代工业材料对于水墨山水的框限，暗喻社会结构飞速发展之下人的精神困境；而水墨在"山脉"中的自由渗透，则寄托着人对自然诗性的追慕。装置运用跨维度的对话，探索技术时代下人与自然的新型契约关系，在工程理性与自然诗性之间寻找一处平衡点。' }
+                    ],
+                    en: [
+                        { image: '交互页/3/1.png', description: '12\' / 2024–2025 / 7220p Color 12-Channel Video (Silent)<br>The artwork originated from a visual experiment conducted on the fifth day of the first lunar month: digitally superimposing traditional Shan Shui photography with talismans of wealth. This unexpectedly triggered a collective resonance among contemporary individuals on social media regarding the divine nature of the natural world. Subsequent historical research revealed that from Xie Lingyun\'s poetic assertion that "mountains and rivers emanate a pure radiance" to Shi Tao\'s artistic philosophy of "searching through all extraordinary peaks to forge drafts," Chinese literati have continuously honored a spiritual covenant with Shan Shui. Modern cognitive science further corroborates this by identifying a biophilic instinct engraved in human DNA. Yet, besieged by mortgages, car loans, and the debts of social obligations, this primal impulse has been reduced to a suspended nostalgia amidst the march of civilization.<br>Drawing upon the Buddhist concept of the "108 Kleshas" (worldly vexations), Shan Shui Zhai is structured into three distinct segments: the Twelve Monthly Ordinances, the Twenty-Four Solar Terms, and the Seventy-Two Pentads. Together, they construct a threefold spatio-temporal system of debt and covenant. This specific piece serves as the opening chapter of the Twelve Months. Adhering to the principle of equivalent exchange found in contractual relationships, a paid open call was launched on social media to collect personal experiences and regrets related to Shan Shui journeys, ultimately selecting twelve geographical coordinates inscribed with collective memory. Through the examination of local gazetteers and the collection of oral histories, the textual and historical layers of each landscape were thoroughly researched. Ultimately, Shan Shui is personified as the creditor, while the traveler becomes the debtor. Those untraveled paths, missed sunrises, and half-finished pilgrimages are thus transmuted into Shan Shui debts, waiting to be repaid through spiritual fulfillment.' },
+                        { image: '交互页/3/2.png', description: 'Installation /2025 / 130cm × 50cm × 200cm<br>Medium: Mechanical apparatus, rebar, tempered glass, hydrophobic fumed silica, ink, clear water.<br>The base of the installation is constructed from rebar and glass, assembled in the structural language of laying an architectural foundation. The glass tank at the apex is filled with clear water and "hydrophobic fumed silica"—a construction material sculpted to simulate the undulating ridges of a mountain range. A mechanical apparatus steadily injects ink into the upper tank, mimicking the movements of a crane building a foundation. As the ink drops into the water, it dynamically generates a Shan Shui (landscape) painting within the glass vessel. The industrial skeleton forged from rebar forms a stark contrast with the ethereal Shan Shui imagery, generating a profound visual tension between the calculated precision of industrialization and the unpredictable, organic diffusion of ink.<br>Through the confinement of a fluid ink landscape by modern industrial materials, the artwork serves as a metaphor for the spiritual predicament of humanity trapped within rapidly accelerating social structures. Conversely, the unrestricted permeation of ink through the artificial "mountains" embodies our enduring yearning for the poetics of nature. Engaging in a cross-dimensional dialogue, the installation explores a new covenant between humanity and the natural world in the technological age, seeking a delicate equilibrium between engineering rationality and natural poetics.' }
+                    ]
+                }
+            },
+            // Scene 4
+            'scene4-memory1': {
+                titles: { zh: ['记忆1'], en: ['Memory 1'] },
+                contents: {
+                    zh: [{ image: '场景页/4/1.jpg', description: '空间场域：毛坯房。我们在这一未加修饰的封闭坐标内经历了长期的滞留。在此状态下，"出去走走"演变为一项每日必须执行的策展行为。道路边缘的所有随机日常客体，均被我们提取并重构为这场日复一日的展览中的现成品。' }],
+                    en: [{ image: '场景页/4/1.jpg', description: 'Spatial site: Unfinished room. We experienced a prolonged period of containment within this raw, enclosed coordinate. Under this condition, the act of "going for a walk" evolved into a daily mandatory curatorial practice. All random, everyday objects along the roadside were extracted by us and reframed as ready-mades within this recurring exhibition.' }]
+                }
+            },
+            'scene4-memory2': {
+                titles: { zh: ['记忆2'], en: ['Memory 2'] },
+                contents: {
+                    zh: [{ image: '场景页/4/2.JPG', description: '整整十个小时，我们走向海边' }],
+                    en: [{ image: '场景页/4/2.JPG', description: 'For ten whole hours, we walked toward the sea.' }]
+                }
+            },
+            'scene4-lines': {
+                titles: { zh: ['《观海制》'], en: ['The Sea-Viewing System'] },
+                contents: {
+                    zh: [
+                        { images: ['交互页/4/1.png', '交互页/4/2.png'], description: '10:32:55/2024/1080p彩色单频录像(有声)<br>观海制是场10小时32分钟的徒步，以《徐霞客游记》中旅程的开始—佘山，作为这场山水行动的开始点，扮演一名"职业行走专业"的实习生，贯穿城市走向海边，完成对于城市与山水之间的脚步丈量。我们总在努力与奋斗中填塞名为"意义"的沟壑，但也许意义的来源是一次本能的冲动。我将11小时的徒步视频切割成了63份，根据时间先后顺序，依次放入办公表格中循环播放，形成一份录像形式的工作记录表。传统的社会契约关系下，人们习惯用"工时制度"衡量价值，却在此过程中肢解了体验的完整性。' }
+                    ],
+                    en: [
+                        { images: ['交互页/4/1.png', '交互页/4/2.png'], description: '10:32:55 / 2024 / 1080p Color Single-Channel Video (Sound)<br>Guan Hai Zhi is a 10-hour and 32-minute trek. Taking Sheshan—the starting point of the journey in The Travel Diaries of Xu Xiake—as the genesis of this Shan Shui action, I role-played as an intern majoring in "Professional Walking." Traversing from the city to the sea, this journey completes a physical measurement of the space between the urban landscape and nature (Shan Shui) through footsteps.<br>We are constantly attempting to fill the ravine called "meaning" through relentless effort and struggle, yet perhaps the true source of meaning stems from a primal, instinctual impulse. I sliced the 11-hour walking footage into 63 segments and embedded them sequentially into an office spreadsheet to loop continuously, thereby creating a video-format timesheet. Under traditional social contracts, society is accustomed to measuring value through the "working-hour system," yet in doing so, it completely dismembers the integrity and wholeness of human experience.' }
+                    ]
+                }
+            },
+            // Scene 5
+            'scene5-memory1': {
+                titles: { zh: ['记忆1'], en: ['Memory 1'] },
+                contents: {
+                    zh: [{ image: '场景页/5/1.jpg', description: '行动档案：首次田野调查。空间坐标：上海。我在此提取了关于城市公共空间与社会凝视的观察切片：仅在"万圣节"这一特定的时间节点内，主体以高饱和度、反常规的视觉形态介入公共场域，方能豁免于群体的目光审视与话语规训。' }],
+                    en: [{ image: '场景页/5/1.jpg', description: 'Action archive: Initial fieldwork. Spatial coordinate: Shanghai. I extracted an observational slice regarding urban public space and the societal gaze: only within the specific temporal node of "Halloween" can a subject intervene in the public site with a highly saturated, non-normative visual presentation, thereby achieving exemption from collective scrutiny and discursive discipline.' }]
+                }
+            },
+            'scene5-memory2': {
+                titles: { zh: ['记忆2'], en: ['Memory 2'] },
+                contents: {
+                    zh: [{ image: '场景页/5/2.jpg', description: '行动档案：第二次田野调查。在此次行为采集中，我聚焦于"散漫"与"邋遢"等非结构化、反常规的身体呈现。审视这一社会切片：主体所展现的无序状态，与其所承受的外部规训与约束感之间，构成了一种的结构性对等。越轨行为的烈度，也许是系统约束力的镜像映射。' }],
+                    en: [{ image: '场景页/5/2.jpg', description: 'Action archive: Second fieldwork. In this behavioral collection, I focused on unstructured, anti-normative bodily presentations such as "indiscipline" and "sloppiness." Examining this social slice: the disordered state exhibited by the subject constitutes a strict structural equivalence with the external discipline and sense of constraint they endure. The intensity of the anti-normative behavior is, in essence, a mirror reflection of the systemic constraint.' }]
+                }
+            },
+            'scene5-lines': {
+                titles: { zh: ['《在车墩的729天》', '《换位思考》'], en: ['729 Days in Chedun', 'Shifting Perspectives'] },
+                contents: {
+                    zh: [
+                        { image: '交互页/5/11.png', description: '12\'9"/2024-2025/720p单频影像（无声）<br>作品以访谈对象的信息训练图片模型，通过AIGC的电脑算法对访谈对象的生活经历进行模拟；以"门"的意象作为其生活标识，将人工智能作为访谈对象的思维化身，让图像模型"回忆"在车墩镇生活的729天，进行图片成像与图像成影。<br> 通过人工智能沟通过去与未来之间的联系，将人的经历数字化，使其不同时期的生活状态产生多种可能性。通过不同的图片呈现，发掘角色相同的生活痕迹，思考人的固定身份在不同场域中的共通性。' },
+                        { images: ['交互页/5/2.png', '交互页/5/3.png'], description: '720p单频影像（无声）/2\'32" /2025<br>作品以访谈对象的信息训练图片模型，通过AIGC的电脑算法对访谈对象的思维模式进行模拟，以"门"的意向作为身份标识，将人工智能作为人身份的化身，之间的羁绊对反应在其生活中的四个身份："父亲""群演""杀马特""避世者"进行视频成像。通过人工智能沟通人与人，身份与身份，过去与未来，现实与理想。数字化身的形式，将人同时拥有的多重身份角色具象化，思考个体之下多重身份之间的关系。' }
+                    ],
+                    en: [
+                        { image: '交互页/5/11.png', description: '12\'9" / 2024-2025 / 720p Single-Channel Video (Silent)<br>The project trains an image generation model using data derived from an interviewee, employing AIGC (Artificial Intelligence Generated Content) computer algorithms to simulate their life experiences. Utilizing the imagery of a "door" as a marker of existence, the artificial intelligence serves as the intellectual avatar of the interviewee. The image model is directed to "recollect" the 729 days of life in Chedun Town, generating both static images and moving film sequences based on these memories.<br>By bridging the connections between past and future via artificial intelligence, human experience is digitized, allowing for multiple possibilities within life states from different periods. Through diverse visual presentations, the work unearths shared traces of life within the subject, reflecting upon the commonalities of a fixed human identity across differing domains.' },
+                        { images: ['交互页/5/2.png', '交互页/5/3.png'], description: '2\'32" / 2025 / 720p Single-Channel Video (Silent)<br>The project trains an image generation model using data derived from the interviewee, employing AIGC algorithms to simulate their cognitive patterns. Utilizing the imagery of a "door" as an identity marker, the artificial intelligence serves as an avatar of human identity. It maps the entanglements that reflect four distinct roles within the subject\'s life: the "Father," the "Background Actor," the "Shamate," and the "Recluse," generating video sequences for each.<br>Through artificial intelligence, the artwork bridges the connections between individuals, between disparate identities, between the past and the future, and between reality and ideals. The medium of digital avatars concretizes the multiple roles simultaneously inhabited by a single person, prompting a deeper reflection on the intricate relationships among diverse identities coexisting within the individual.' }
+                    ]
+                }
+            }
+        };
+
+        const keys = { w: false, a: false, s: false, d: false };
+        const elements = { body: document.body, stageProfile: document.getElementById('stage-profile'), stageProtocol: document.getElementById('stage-protocol'), braindanceMain: document.getElementById('braindance-main'), langSwitch: document.getElementById('lang-switch'), escExit: document.getElementById('esc-exit'), controlHint: document.getElementById('control-hint'), linesSvg: document.getElementById('lines-svg'), linesSvg2: document.getElementById('lines-svg-2'), linesSvg3: document.getElementById('lines-svg-3'), linesSvg4: document.getElementById('lines-svg-4'), linesSvg5: document.getElementById('lines-svg-5'), progressTrack: document.getElementById('progress-track'), progressFill: document.getElementById('progress-fill'), progressDots: document.querySelectorAll('.progress-dot'), scenes: document.querySelectorAll('.scene'), memoryItems: document.querySelectorAll('.memory-item'), profileName: document.getElementById('profile-name'), profileNameEn: document.getElementById('profile-name-en'), bioTitle: document.getElementById('bio-title'), bioContent: document.getElementById('bio-content'), projectsTitle: document.getElementById('projects-title'), projectsList: document.getElementById('projects-list'), prompt1: document.getElementById('prompt1'), prompt2: document.getElementById('prompt2'), keyScroll: document.getElementById('key-scroll'), keyWASD: document.getElementById('key-wasd'), controlScroll: document.getElementById('control-scroll'), controlWASD: document.getElementById('control-wasd') };
+
+        function switchLanguage() { currentLang = currentLang === 'zh' ? 'en' : 'zh'; const t = TRANSLATIONS[currentLang]; elements.body.className = currentLang === 'zh' ? 'lang-cn' : 'lang-en'; elements.langSwitch.textContent = t.langButton; elements.profileName.textContent = t.name; elements.profileNameEn.textContent = t.nameEn; elements.bioTitle.textContent = t.bioTitle; elements.bioContent.textContent = t.bioContent; elements.projectsTitle.textContent = t.projectsTitle; elements.prompt1.textContent = t.prompt1; elements.projectsList.innerHTML = t.projects.map(p => '<li>' + p + '</li>').join(''); elements.keyScroll.textContent = t.keyScroll; elements.keyWASD.textContent = t.keyWASD; elements.controlScroll.textContent = t.controlScroll; elements.controlWASD.textContent = t.controlWASD; elements.prompt2.textContent = t.prompt2; updateControlHint(currentScene); const scene2Main = document.getElementById('scene2-main'); if (scene2Main) scene2Main.textContent = t.scene2Title; const scene3Main = document.getElementById('scene3-main'); if (scene3Main) scene3Main.textContent = t.scene3Title; const scene4Main = document.getElementById('scene4-main'); if (scene4Main) scene4Main.textContent = t.scene4Title; const scene5Main = document.getElementById('scene5-main'); if (scene5Main) scene5Main.textContent = t.scene5Title; const scene6Main = document.getElementById('scene6-main'); if (scene6Main) scene6Main.textContent = t.scene6Title; const scene6Quote = document.getElementById('scene6-quote'); if (scene6Quote) scene6Quote.textContent = t.scene6Quote; const scene6Author = document.getElementById('scene6-author'); if (scene6Author) scene6Author.textContent = t.scene6Author; elements.progressDots.forEach((dot, index) => { if (index === 1 || index === 2 || index === 3 || index === 4 || index === 5) return; const label = dot.querySelector('.dot-label'); if (label && label.childNodes.length === 1) label.textContent = t.dotLabels[index]; });
+        // Refresh modal content if open
+        const modal = document.getElementById('interaction-modal');
+        if (modal && modal.classList.contains('active') && currentModalData) {
+            // Regenerate titles based on new language
+            const titlesContainer = document.getElementById('modal-titles');
+            if (titlesContainer) {
+                titlesContainer.innerHTML = '';
+                const titles = currentModalData.titles[currentLang] || currentModalData.titles;
+                titles.forEach((title, index) => {
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'modal-title-item' + (index === currentContentIndex ? ' active' : '');
+                    titleEl.textContent = title;
+                    titleEl.addEventListener('click', () => switchModalContent(index));
+                    titlesContainer.appendChild(titleEl);
+                });
+            }
+            // Refresh content
+            updateModalContent();
+        }
+}
+        elements.langSwitch.addEventListener('click', (e) => { e.stopPropagation(); switchLanguage(); });
+        function transitionToProtocol() { if (isTransitioning) return; isTransitioning = true; elements.stageProfile.classList.add('stage-fade-out'); setTimeout(() => { elements.stageProfile.style.display = 'none'; elements.stageProtocol.style.display = 'flex'; elements.stageProtocol.style.opacity = '0'; elements.stageProtocol.style.animation = 'fadeIn 0.8s ease-out forwards'; currentState = STATE.PROTOCOL; isTransitioning = false; }, 800); }
+        function transitionToMain() { if (isTransitioning) return; isTransitioning = true; elements.stageProtocol.classList.add('fade-out-slow'); setTimeout(() => { elements.stageProtocol.style.display = 'none'; elements.stageProtocol.classList.remove('fade-out-slow'); elements.braindanceMain.style.display = 'block'; elements.braindanceMain.classList.add('fade-in-slow'); elements.controlHint.classList.add('visible'); currentState = STATE.MAIN; isTransitioning = false; createLinesForScene1(); createLinesForScene2(); createLinesForScene3(); createLinesForScene4(); createLinesForScene5(); if (currentScene === 1) updateLinesForScene1(); else if (currentScene === 2) updateLinesForScene2(); else if (currentScene === 3) updateLinesForScene3(); else if (currentScene === 4) updateLinesForScene4(); else if (currentScene === 5) updateLinesForScene5(); for (let i = 1; i <= 5; i++) { enableInteraction(i); } requestAnimationFrame(gameLoop); setTimeout(() => { elements.braindanceMain.classList.remove('fade-in-slow'); }, 1000); }, 1000); }
+        function returnToProfile() { if (isTransitioning) return; isTransitioning = true; deselectAllMemoriesScene1(); deselectAllMemoriesScene2(); deselectAllMemoriesScene3(); deselectAllMemoriesScene4(); deselectAllMemoriesScene5(); elements.braindanceMain.classList.add('fade-out-slow'); elements.controlHint.classList.remove('visible'); setTimeout(() => { elements.braindanceMain.style.display = 'none'; elements.braindanceMain.classList.remove('fade-out-slow'); resetAllViewports(); elements.stageProfile.style.display = 'flex'; elements.stageProfile.style.opacity = '0'; elements.stageProfile.classList.add('fade-in-slow'); currentState = STATE.PROFILE; currentScene = 1; isTransitioning = false; switchSceneUI(1); setTimeout(() => { elements.stageProfile.classList.remove('fade-in-slow'); }, 1000); }, 1000); }
+        function switchScene(sceneNum) { if (sceneNum === currentScene || isTransitioning) return; isTransitioning = true; deselectAllMemoriesScene1(); deselectAllMemoriesScene2(); deselectAllMemoriesScene3(); deselectAllMemoriesScene4(); deselectAllMemoriesScene5(); updateControlHint(sceneNum); const currentSceneEl = document.querySelector('.scene[data-scene="' + currentScene + '"]'); const nextSceneEl = document.querySelector('.scene[data-scene="' + sceneNum + '"]'); if (!currentSceneEl || !nextSceneEl) { isTransitioning = false; return; } updateProgressBar(sceneNum); currentSceneEl.style.opacity = '0'; currentSceneEl.classList.remove('active'); setTimeout(() => { elements.progressDots.forEach(dot => { dot.classList.remove('active'); if (parseInt(dot.dataset.scene) === sceneNum) dot.classList.add('active'); }); nextSceneEl.classList.add('active'); nextSceneEl.style.opacity = '1'; currentScene = sceneNum; isTransitioning = false; if (sceneNum === 1) updateLinesForScene1(); else if (sceneNum === 2) updateLinesForScene2(); else if (sceneNum === 3) updateLinesForScene3(); else if (sceneNum === 4) updateLinesForScene4(); else if (sceneNum === 5) updateLinesForScene5(); }, 1000); }
+        function updateControlHint(sceneNum) { const hint = document.getElementById('control-hint'); if (!hint) return; if (sceneNum === 6) { hint.style.opacity = '0'; return; } hint.style.opacity = '1'; if (sceneNum === 1) hint.textContent = TRANSLATIONS[currentLang].controlHintScene1 || 'F1-F5 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置'; else if (sceneNum === 2) hint.textContent = TRANSLATIONS[currentLang].controlHintScene2 || 'F1-F4 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置'; else if (sceneNum === 3) hint.textContent = TRANSLATIONS[currentLang].controlHintScene3 || 'F1-F3 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置'; else if (sceneNum === 4) hint.textContent = TRANSLATIONS[currentLang].controlHintScene4 || 'F1-F2 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置'; else if (sceneNum === 5) hint.textContent = TRANSLATIONS[currentLang].controlHintScene5 || 'F1-F2 选择记忆 | WASD 移动 | 滚轮 缩放 | Enter 固定位置'; else hint.textContent = ''; }
+        function switchSceneUI(sceneNum) { elements.scenes.forEach(scene => { scene.classList.remove('active'); scene.style.opacity = '0'; }); const targetScene = document.querySelector('.scene[data-scene="' + sceneNum + '"]'); if (targetScene) { targetScene.classList.add('active'); targetScene.style.opacity = '1'; } elements.progressDots.forEach(dot => { dot.classList.remove('active'); if (parseInt(dot.dataset.scene) === sceneNum) dot.classList.add('active'); }); updateProgressBar(sceneNum); }
+        function updateProgressBar(sceneNum) { elements.progressFill.style.width = ((sceneNum - 1) / 5) * 100 + '%'; }
+        // Scene 1 Line Functions
+        function createLinesForScene1() { if (!elements.linesSvg) return; elements.linesSvg.innerHTML = ''; scene1LineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-s1-' + pair[0] + '-' + pair[1]); elements.linesSvg.appendChild(line); }); setupLineInteractions(1); }
+        function updateLinesForScene1() { if (!elements.linesSvg) return; const containerRect = document.getElementById('scene1-memories').getBoundingClientRect(); scene1LineConnections.forEach(pair => { const mem1 = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-s1-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+
+        // Scene 2 Line Functions
+        function createLinesForScene2() { if (!elements.linesSvg2) return; elements.linesSvg2.innerHTML = ''; scene2LineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-s2-' + pair[0] + '-' + pair[1]); elements.linesSvg2.appendChild(line); }); setupLineInteractions(2); }
+        function updateLinesForScene2() { if (!elements.linesSvg2) return; const containerRect = document.getElementById('scene2-memories').getBoundingClientRect(); scene2LineConnections.forEach(pair => { const mem1 = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-s2-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+
+        // Scene 1 Memory Functions
+        function selectMemoryScene1(memoryId) {
+            if (scene1State.memories[memoryId].locked) {
+                scene1State.memories[memoryId].locked = false;
+                const el = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) el.classList.remove('locked');
+                console.log('[Game] Scene1 Memory ' + memoryId + ' unlocked');
+            }
+            deselectAllMemoriesScene1();
+            scene1State.activeMemory = memoryId;
+            const memoryEl = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + memoryId + '"]');
+            if (memoryEl) memoryEl.classList.add('active');
+            disableAllInteractions(1);
+            console.log('[Game] Scene1 Selected Memory ' + memoryId);
+        }
+        function deselectAllMemoriesScene1() { scene1State.activeMemory = null; document.querySelectorAll('.scene[data-scene="1"] .memory-item').forEach(item => item.classList.remove('active')); }
+        function lockMemoryScene1() { if (!scene1State.activeMemory) return; const id = scene1State.activeMemory; scene1State.memories[id].locked = true; const el = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene1State.activeMemory = null; console.log('[Game] Scene1 Memory ' + id + ' locked'); enableInteraction(1); }
+
+        // Scene 2 Memory Functions
+        function selectMemoryScene2(memoryId) {
+            if (scene2State.memories[memoryId].locked) {
+                scene2State.memories[memoryId].locked = false;
+                const el = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) el.classList.remove('locked');
+                console.log('[Game] Scene2 Memory ' + memoryId + ' unlocked');
+            }
+            deselectAllMemoriesScene2();
+            scene2State.activeMemory = memoryId;
+            const memoryEl = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + memoryId + '"]');
+            if (memoryEl) memoryEl.classList.add('active');
+            disableAllInteractions(2);
+            console.log('[Game] Scene2 Selected Memory ' + memoryId);
+        }
+        function deselectAllMemoriesScene2() { scene2State.activeMemory = null; document.querySelectorAll('.scene[data-scene="2"] .memory-item').forEach(item => item.classList.remove('active')); }
+        function lockMemoryScene2() { if (!scene2State.activeMemory) return; const id = scene2State.activeMemory; scene2State.memories[id].locked = true; const el = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene2State.activeMemory = null; console.log('[Game] Scene2 Memory ' + id + ' locked'); enableInteraction(2); }
+
+        function updateMemoryTransform(el, x, y, zoom) { el.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + zoom + ')'; }
+
+        function resetViewportScene1() { scene1State.activeMemory = null; scene1State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false}, 5: {x:0,y:0,zoom:1,locked:false} }; document.querySelectorAll('.scene[data-scene="1"] .memory-item').forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg) elements.linesSvg.innerHTML = ''; }
+        function resetViewportScene2() { scene2State.activeMemory = null; scene2State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false}, 4: {x:0,y:0,zoom:1,locked:false} }; document.querySelectorAll('.scene[data-scene="2"] .memory-item').forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg2) elements.linesSvg2.innerHTML = ''; }
+
+        // Scene 3 Line Functions
+        function createLinesForScene3() { if (!elements.linesSvg3) return; elements.linesSvg3.innerHTML = ''; scene3LineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-s3-' + pair[0] + '-' + pair[1]); elements.linesSvg3.appendChild(line); }); setupLineInteractions(3); }
+        function updateLinesForScene3() { if (!elements.linesSvg3) return; const containerRect = document.getElementById('scene3-memories').getBoundingClientRect(); scene3LineConnections.forEach(pair => { const mem1 = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-s3-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+
+        // Scene 3 Memory Functions
+        function selectMemoryScene3(memoryId) {
+            if (scene3State.memories[memoryId].locked) {
+                scene3State.memories[memoryId].locked = false;
+                const el = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) el.classList.remove('locked');
+                console.log('[Game] Scene3 Memory ' + memoryId + ' unlocked');
+            }
+            deselectAllMemoriesScene3();
+            scene3State.activeMemory = memoryId;
+            const memoryEl = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + memoryId + '"]');
+            if (memoryEl) memoryEl.classList.add('active');
+            disableAllInteractions(3);
+            console.log('[Game] Scene3 Selected Memory ' + memoryId);
+        }
+        function deselectAllMemoriesScene3() { scene3State.activeMemory = null; document.querySelectorAll('.scene[data-scene="3"] .memory-item').forEach(item => item.classList.remove('active')); }
+        function lockMemoryScene3() { if (!scene3State.activeMemory) return; const id = scene3State.activeMemory; scene3State.memories[id].locked = true; const el = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene3State.activeMemory = null; console.log('[Game] Scene3 Memory ' + id + ' locked'); enableInteraction(3); }
+        function resetViewportScene3() { scene3State.activeMemory = null; scene3State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false}, 3: {x:0,y:0,zoom:1,locked:false} }; document.querySelectorAll('.scene[data-scene="3"] .memory-item').forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg3) elements.linesSvg3.innerHTML = ''; }
+
+        // Scene 4 Line Functions
+        function createLinesForScene4() { if (!elements.linesSvg4) return; elements.linesSvg4.innerHTML = ''; scene4LineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-s4-' + pair[0] + '-' + pair[1]); elements.linesSvg4.appendChild(line); }); setupLineInteractions(4); }
+        function updateLinesForScene4() { if (!elements.linesSvg4) return; const containerRect = document.getElementById('scene4-memories').getBoundingClientRect(); scene4LineConnections.forEach(pair => { const mem1 = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-s4-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+
+        // Scene 4 Memory Functions
+        function selectMemoryScene4(memoryId) {
+            if (scene4State.memories[memoryId].locked) {
+                scene4State.memories[memoryId].locked = false;
+                const el = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) el.classList.remove('locked');
+                console.log('[Game] Scene4 Memory ' + memoryId + ' unlocked');
+            }
+            deselectAllMemoriesScene4();
+            scene4State.activeMemory = memoryId;
+            const memoryEl = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + memoryId + '"]');
+            if (memoryEl) memoryEl.classList.add('active');
+            disableAllInteractions(4);
+            console.log('[Game] Scene4 Selected Memory ' + memoryId);
+        }
+        function deselectAllMemoriesScene4() { scene4State.activeMemory = null; document.querySelectorAll('.scene[data-scene="4"] .memory-item').forEach(item => item.classList.remove('active')); }
+        function lockMemoryScene4() { if (!scene4State.activeMemory) return; const id = scene4State.activeMemory; scene4State.memories[id].locked = true; const el = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene4State.activeMemory = null; console.log('[Game] Scene4 Memory ' + id + ' locked'); enableInteraction(4); }
+        function resetViewportScene4() { scene4State.activeMemory = null; scene4State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false} }; document.querySelectorAll('.scene[data-scene="4"] .memory-item').forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg4) elements.linesSvg4.innerHTML = ''; }
+
+        // Scene 5 Line Functions
+        function createLinesForScene5() { if (!elements.linesSvg5) return; elements.linesSvg5.innerHTML = ''; scene5LineConnections.forEach(pair => { const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('class', 'memory-line'); line.setAttribute('id', 'line-s5-' + pair[0] + '-' + pair[1]); elements.linesSvg5.appendChild(line); }); setupLineInteractions(5); }
+        function updateLinesForScene5() { if (!elements.linesSvg5) return; const containerRect = document.getElementById('scene5-memories').getBoundingClientRect(); scene5LineConnections.forEach(pair => { const mem1 = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + pair[0] + '"]'); const mem2 = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + pair[1] + '"]'); const line = document.getElementById('line-s5-' + pair[0] + '-' + pair[1]); if (!mem1 || !mem2 || !line) return; const rect1 = mem1.getBoundingClientRect(); const rect2 = mem2.getBoundingClientRect(); line.setAttribute('x1', rect1.left + rect1.width / 2 - containerRect.left); line.setAttribute('y1', rect1.top + rect1.height / 2 - containerRect.top); line.setAttribute('x2', rect2.left + rect2.width / 2 - containerRect.left); line.setAttribute('y2', rect2.top + rect2.height / 2 - containerRect.top); }); }
+
+        // Scene 5 Memory Functions
+        function selectMemoryScene5(memoryId) {
+            if (scene5State.memories[memoryId].locked) {
+                scene5State.memories[memoryId].locked = false;
+                const el = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) el.classList.remove('locked');
+                console.log('[Game] Scene5 Memory ' + memoryId + ' unlocked');
+            }
+            deselectAllMemoriesScene5();
+            scene5State.activeMemory = memoryId;
+            const memoryEl = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + memoryId + '"]');
+            if (memoryEl) memoryEl.classList.add('active');
+            disableAllInteractions(5);
+            console.log('[Game] Scene5 Selected Memory ' + memoryId);
+        }
+        function deselectAllMemoriesScene5() { scene5State.activeMemory = null; document.querySelectorAll('.scene[data-scene="5"] .memory-item').forEach(item => item.classList.remove('active')); }
+        function lockMemoryScene5() { if (!scene5State.activeMemory) return; const id = scene5State.activeMemory; scene5State.memories[id].locked = true; const el = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + id + '"]'); if (el) { el.classList.remove('active'); el.classList.add('locked'); } scene5State.activeMemory = null; console.log('[Game] Scene5 Memory ' + id + ' locked'); enableInteraction(5); }
+        function resetViewportScene5() { scene5State.activeMemory = null; scene5State.memories = { 1: {x:0,y:0,zoom:1,locked:false}, 2: {x:0,y:0,zoom:1,locked:false} }; document.querySelectorAll('.scene[data-scene="5"] .memory-item').forEach(el => { el.style.transform = ''; el.classList.remove('active', 'locked'); }); if (elements.linesSvg5) elements.linesSvg5.innerHTML = ''; }
+
+        function resetAllViewports() { resetViewportScene1(); resetViewportScene2(); resetViewportScene3(); resetViewportScene4(); resetViewportScene5(); resetAllInteractions(); }
+
+// ========================================
+// INTERACTION FUNCTIONS
+// ========================================
+
+function enableInteraction(sceneNum) {
+    interactionState['scene' + sceneNum].enabled = true;
+    const memoryItems = document.querySelectorAll('.scene[data-scene="' + sceneNum + '"] .memory-item');
+    memoryItems.forEach(item => {
+        item.classList.remove('interaction-disabled');
+    });
+    console.log('[Interaction] Scene ' + sceneNum + ' interaction enabled');
+}
+
+function disableAllInteractions(sceneNum) {
+    interactionState['scene' + sceneNum].enabled = false;
+    const memoryItems = document.querySelectorAll('.scene[data-scene="' + sceneNum + '"] .memory-item');
+    memoryItems.forEach(item => {
+        item.classList.add('interaction-disabled');
+        item.classList.remove('interactive-hover');
+    });
+    console.log('[Interaction] Scene ' + sceneNum + ' interaction disabled');
+}
+
+function resetAllInteractions() {
+    for (let i = 1; i <= 5; i++) {
+        interactionState['scene' + i] = { enabled: false, linesHighlighted: false };
+        const memoryItems = document.querySelectorAll('.scene[data-scene="' + i + '"] .memory-item');
+        memoryItems.forEach(item => {
+            item.classList.add('interaction-disabled');
+            item.classList.remove('interactive-hover');
+        });
+        // Remove line highlights
+        const linesSvg = document.getElementById('lines-svg' + (i === 1 ? '' : '-' + i));
+        if (linesSvg) {
+            linesSvg.querySelectorAll('.memory-line').forEach(line => {
+                line.classList.remove('highlight');
+            });
+        }
+    }
+    console.log('[Interaction] All interactions reset');
+}
+
+// Memory hover effect
+function setupMemoryInteractions(sceneNum) {
+    const memoryItems = document.querySelectorAll('.scene[data-scene="' + sceneNum + '"] .memory-item');
+    memoryItems.forEach(item => {
+        const memoryId = item.dataset.memory;
+
+        item.addEventListener('mouseenter', function() {
+            if (!interactionState['scene' + sceneNum].enabled) return;
+            // Interaction only depends on interactionState, not locked state
+            this.classList.add('interactive-hover');
+        });
+
+        item.addEventListener('mouseleave', function() {
+            this.classList.remove('interactive-hover');
+        });
+
+        item.addEventListener('click', function(e) {
+            if (!interactionState['scene' + sceneNum].enabled) return;
+            // Interaction only depends on interactionState, not locked state
+            e.stopPropagation();
+            openModal('scene' + sceneNum + '-memory' + memoryId);
+        });
+    });
+}
+
+function getMemoryState(sceneNum, memoryId) {
+    const stateMap = { 1: scene1State, 2: scene2State, 3: scene3State, 4: scene4State, 5: scene5State };
+    const state = stateMap[sceneNum];
+    return state ? state.memories[memoryId] : null;
+}
+
+// Line hover effect - highlight all lines in scene
+function setupLineInteractions(sceneNum) {
+    const linesSvg = document.getElementById('lines-svg' + (sceneNum === 1 ? '' : '-' + sceneNum));
+    if (!linesSvg) return;
+
+    let isHoveringLines = false;
+
+    // Add hover detection to each line
+    const lines = linesSvg.querySelectorAll('.memory-line');
+    lines.forEach(line => {
+        line.style.pointerEvents = 'stroke';
+        line.style.cursor = 'pointer';
+
+        line.addEventListener('mouseenter', function() {
+            if (!interactionState['scene' + sceneNum].enabled) return;
+            if (!isHoveringLines) {
+                isHoveringLines = true;
+                highlightAllLines(sceneNum);
+            }
+        });
+
+        line.addEventListener('click', function(e) {
+            if (!interactionState['scene' + sceneNum].enabled) return;
+            e.stopPropagation();
+            openModal('scene' + sceneNum + '-lines');
+        });
+    });
+
+    // Use SVG mouseleave to unhighlight all lines
+    linesSvg.addEventListener('mouseleave', function() {
+        if (!interactionState['scene' + sceneNum].enabled) return;
+        isHoveringLines = false;
+        unhighlightAllLines(sceneNum);
+    });
+}
+
+function highlightAllLines(sceneNum) {
+    const linesSvg = document.getElementById('lines-svg' + (sceneNum === 1 ? '' : '-' + sceneNum));
+    if (!linesSvg) return;
+    linesSvg.querySelectorAll('.memory-line').forEach(line => {
+        line.classList.add('highlight');
+    });
+    interactionState['scene' + sceneNum].linesHighlighted = true;
+}
+
+function unhighlightAllLines(sceneNum) {
+    const linesSvg = document.getElementById('lines-svg' + (sceneNum === 1 ? '' : '-' + sceneNum));
+    if (!linesSvg) return;
+    linesSvg.querySelectorAll('.memory-line').forEach(line => {
+        line.classList.remove('highlight');
+    });
+    interactionState['scene' + sceneNum].linesHighlighted = false;
+}
+
+// ========================================
+// MODAL FUNCTIONS
+// ========================================
+
+function openModal(contentKey) {
+    const modal = document.getElementById('interaction-modal');
+    const titlesContainer = document.getElementById('modal-titles');
+    const contentContainer = document.getElementById('modal-content');
+
+    currentModalData = modalContentData[contentKey];
+    if (!currentModalData) return;
+
+    currentContentIndex = 0;
+
+    // Generate titles based on current language
+    titlesContainer.innerHTML = '';
+    const titles = currentModalData.titles[currentLang] || currentModalData.titles;
+    titles.forEach((title, index) => {
+        const titleEl = document.createElement('div');
+        titleEl.className = 'modal-title-item' + (index === 0 ? ' active' : '');
+        titleEl.textContent = title;
+        titleEl.addEventListener('click', () => switchModalContent(index));
+        titlesContainer.appendChild(titleEl);
+    });
+
+    // Generate initial content based on current language
+    updateModalContent();
+
+    modal.classList.add('active');
+    console.log('[Modal] Opened: ' + contentKey);
+}
+
+function switchModalContent(index) {
+    currentContentIndex = index;
+
+    // Update title active state
+    const titles = document.querySelectorAll('.modal-title-item');
+    titles.forEach((title, i) => {
+        title.classList.toggle('active', i === index);
+    });
+
+    updateModalContent();
+}
+
+// ========================================
+// IMAGE ZOOM FUNCTIONS
+// ========================================
+
+function openImageZoom(imageSrc) {
+    console.log('[ImageZoom] Function called with:', imageSrc);
+    const zoomModal = document.getElementById('image-zoom-modal');
+    const zoomImg = document.getElementById('image-zoom-img');
+    
+    console.log('[ImageZoom] Modal element:', zoomModal);
+    console.log('[ImageZoom] Image element:', zoomImg);
+    
+    if (!zoomModal || !zoomImg) {
+        console.error('[ImageZoom] Elements not found!');
+        return;
+    }
+    
+    zoomImg.src = imageSrc;
+    zoomModal.classList.add('active');
+    console.log('[ImageZoom] Active class added, src set to:', imageSrc);
+}
+
+function closeImageZoom() {
+    const zoomModal = document.getElementById('image-zoom-modal');
+    const zoomImg = document.getElementById('image-zoom-img');
+    
+    if (!zoomModal) return;
+    
+    zoomModal.classList.remove('active');
+    if (zoomImg) zoomImg.src = '';
+    console.log('[ImageZoom] Closed');
+}
+
+function updateModalContent() {
+    const contentContainer = document.getElementById('modal-content');
+    // Get content based on current language
+    const contents = currentModalData.contents[currentLang] || currentModalData.contents;
+    const content = contents[currentContentIndex];
+
+    contentContainer.innerHTML = '';
+
+    // Handle multiple images (images array) or single image (image string)
+    if (content.images && Array.isArray(content.images)) {
+        // Multiple images - display vertically
+        content.images.forEach(imgSrc => {
+            if (imgSrc) {
+                const img = document.createElement('img');
+                img.className = 'modal-work-image';
+                img.src = imgSrc;
+                img.alt = 'Work Image';
+                img.style.marginBottom = '15px';
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', function() { console.log('Image clicked: ' + imgSrc); openImageZoom(imgSrc); });
+                contentContainer.appendChild(img);
+            }
+        });
+    } else if (content.image) {
+        // Single image
+        const img = document.createElement('img');
+        img.className = 'modal-work-image';
+        img.src = content.image;
+        img.alt = 'Work Image';
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function() { console.log('Image clicked: ' + content.image); openImageZoom(content.image); });
+        contentContainer.appendChild(img);
+    }
+
+    const desc = document.createElement('div');
+    desc.className = 'modal-work-description';
+    // Replace [换行] with <br> tags
+    desc.innerHTML = content.description.replace(/\[换行\]/g, '<br>');
+    contentContainer.appendChild(desc);
+}
+
+function closeModal() {
+    const modal = document.getElementById('interaction-modal');
+    modal.classList.remove('active');
+    currentModalData = null;
+    currentContentIndex = 0;
+    console.log('[Modal] Closed');
+}
+        function gameLoop() {
+            if (currentState !== STATE.MAIN) return;
+
+// ========================================
+// IMAGE ZOOM FUNCTIONS
+            const speed = 1.25;
+
+            // Scene 1 Movement
+            if (currentScene === 1 && scene1State.activeMemory) {
+                const memoryId = scene1State.activeMemory;
+                const memory = scene1State.memories[memoryId];
+                if (!memory.locked) {
+                    let moved = false;
+                    if (keys.w) { memory.y -= speed; moved = true; }
+                    if (keys.s) { memory.y += speed; moved = true; }
+                    if (keys.a) { memory.x -= speed; moved = true; }
+                    if (keys.d) { memory.x += speed; moved = true; }
+                    if (moved) {
+                        const el = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + memoryId + '"]');
+                        if (el) {
+                            updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                            updateLinesForScene1();
+                        }
+                    }
+                }
+            }
+
+            // Scene 2 Movement
+            if (currentScene === 2 && scene2State.activeMemory) {
+                const memoryId = scene2State.activeMemory;
+                const memory = scene2State.memories[memoryId];
+                if (!memory.locked) {
+                    let moved = false;
+                    if (keys.w) { memory.y -= speed; moved = true; }
+                    if (keys.s) { memory.y += speed; moved = true; }
+                    if (keys.a) { memory.x -= speed; moved = true; }
+                    if (keys.d) { memory.x += speed; moved = true; }
+                    if (moved) {
+                        const el = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + memoryId + '"]');
+                        if (el) {
+                            updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                            updateLinesForScene2();
+                        }
+                    }
+                }
+            }
+
+            // Scene 3 Movement
+            if (currentScene === 3 && scene3State.activeMemory) {
+                const memoryId = scene3State.activeMemory;
+                const memory = scene3State.memories[memoryId];
+                if (!memory.locked) {
+                    let moved = false;
+                    if (keys.w) { memory.y -= speed; moved = true; }
+                    if (keys.s) { memory.y += speed; moved = true; }
+                    if (keys.a) { memory.x -= speed; moved = true; }
+                    if (keys.d) { memory.x += speed; moved = true; }
+                    if (moved) {
+                        const el = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + memoryId + '"]');
+                        if (el) {
+                            updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                            updateLinesForScene3();
+                        }
+                    }
+                }
+            }
+
+            // Scene 4 Movement
+            if (currentScene === 4 && scene4State.activeMemory) {
+                const memoryId = scene4State.activeMemory;
+                const memory = scene4State.memories[memoryId];
+                if (!memory.locked) {
+                    let moved = false;
+                    if (keys.w) { memory.y -= speed; moved = true; }
+                    if (keys.s) { memory.y += speed; moved = true; }
+                    if (keys.a) { memory.x -= speed; moved = true; }
+                    if (keys.d) { memory.x += speed; moved = true; }
+                    if (moved) {
+                        const el = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + memoryId + '"]');
+                        if (el) {
+                            updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                            updateLinesForScene4();
+                        }
+                    }
+                }
+            }
+
+            // Scene 5 Movement
+            if (currentScene === 5 && scene5State.activeMemory) {
+                const memoryId = scene5State.activeMemory;
+                const memory = scene5State.memories[memoryId];
+                if (!memory.locked) {
+                    let moved = false;
+                    if (keys.w) { memory.y -= speed; moved = true; }
+                    if (keys.s) { memory.y += speed; moved = true; }
+                    if (keys.a) { memory.x -= speed; moved = true; }
+                    if (keys.d) { memory.x += speed; moved = true; }
+                    if (moved) {
+                        const el = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + memoryId + '"]');
+                        if (el) {
+                            updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                            updateLinesForScene5();
+                        }
+                    }
+                }
+            }
+            requestAnimationFrame(gameLoop);
+        }
+        function handleInput(e) { if (e.target === elements.langSwitch || isTransitioning) return; switch (currentState) { case STATE.PROFILE: transitionToProtocol(); break; case STATE.PROTOCOL: transitionToMain(); break; } }
+        document.addEventListener('keydown', handleInput);
+        document.addEventListener('click', handleInput);
+        document.addEventListener('keydown', (e) => {
+            if (currentState !== STATE.MAIN) return;
+            if (e.key === 'Escape') { returnToProfile(); return; }
+
+            // Scene 1 Controls (F1-F5)
+            if (currentScene === 1) {
+                if (e.key === 'F1') { e.preventDefault(); selectMemoryScene1(1); return; }
+                else if (e.key === 'F2') { e.preventDefault(); selectMemoryScene1(2); return; }
+                else if (e.key === 'F3') { e.preventDefault(); selectMemoryScene1(3); return; }
+                else if (e.key === 'F4') { e.preventDefault(); selectMemoryScene1(4); return; }
+                else if (e.key === 'F5') { e.preventDefault(); selectMemoryScene1(5); return; }
+                else if (e.key === 'Enter') { e.preventDefault(); lockMemoryScene1(); return; }
+            }
+
+            // Scene 2 Controls (F1-F4)
+            if (currentScene === 2) {
+                if (e.key === 'F1') { e.preventDefault(); selectMemoryScene2(1); return; }
+                else if (e.key === 'F2') { e.preventDefault(); selectMemoryScene2(2); return; }
+                else if (e.key === 'F3') { e.preventDefault(); selectMemoryScene2(3); return; }
+                else if (e.key === 'F4') { e.preventDefault(); selectMemoryScene2(4); return; }
+                else if (e.key === 'Enter') { e.preventDefault(); lockMemoryScene2(); return; }
+            }
+
+            // Scene 3 Controls (F1-F3)
+            if (currentScene === 3) {
+                if (e.key === 'F1') { e.preventDefault(); selectMemoryScene3(1); return; }
+                else if (e.key === 'F2') { e.preventDefault(); selectMemoryScene3(2); return; }
+                else if (e.key === 'F3') { e.preventDefault(); selectMemoryScene3(3); return; }
+                else if (e.key === 'Enter') { e.preventDefault(); lockMemoryScene3(); return; }
+            }
+
+            // Scene 4 Controls (F1-F2)
+            if (currentScene === 4) {
+                if (e.key === 'F1') { e.preventDefault(); selectMemoryScene4(1); return; }
+                else if (e.key === 'F2') { e.preventDefault(); selectMemoryScene4(2); return; }
+                else if (e.key === 'Enter') { e.preventDefault(); lockMemoryScene4(); return; }
+            }
+
+            // Scene 5 Controls (F1-F2)
+            if (currentScene === 5) {
+                if (e.key === 'F1') { e.preventDefault(); selectMemoryScene5(1); return; }
+                else if (e.key === 'F2') { e.preventDefault(); selectMemoryScene5(2); return; }
+                else if (e.key === 'Enter') { e.preventDefault(); lockMemoryScene5(); return; }
+            }
+
+            const key = e.key.toLowerCase();
+            if (keys.hasOwnProperty(key) && !keys[key]) keys[key] = true;
+        });
+        document.addEventListener('keyup', (e) => { const key = e.key.toLowerCase(); if (keys.hasOwnProperty(key)) keys[key] = false; });
+        document.addEventListener('wheel', (e) => {
+            if (currentState !== STATE.MAIN) return;
+            const zoomSpeed = 0.025;
+
+            // Scene 1 Zoom
+            if (currentScene === 1 && scene1State.activeMemory) {
+                const memoryId = scene1State.activeMemory;
+                const memory = scene1State.memories[memoryId];
+                if (memory.locked) return;
+                const direction = e.deltaY < 0 ? 1 : -1;
+                const newZoom = memory.zoom + (direction * zoomSpeed);
+                memory.zoom = Math.max(0.1, Math.min(5, newZoom));
+                const el = document.querySelector('.scene[data-scene="1"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) {
+                    updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                    updateLinesForScene1();
+                }
+                return;
+            }
+
+            // Scene 2 Zoom
+            if (currentScene === 2 && scene2State.activeMemory) {
+                const memoryId = scene2State.activeMemory;
+                const memory = scene2State.memories[memoryId];
+                if (memory.locked) return;
+                const direction = e.deltaY < 0 ? 1 : -1;
+                const newZoom = memory.zoom + (direction * zoomSpeed);
+                memory.zoom = Math.max(0.1, Math.min(5, newZoom));
+                const el = document.querySelector('.scene[data-scene="2"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) {
+                    updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                    updateLinesForScene2();
+                }
+                return;
+            }
+
+            // Scene 3 Zoom
+            if (currentScene === 3 && scene3State.activeMemory) {
+                const memoryId = scene3State.activeMemory;
+                const memory = scene3State.memories[memoryId];
+                if (memory.locked) return;
+                const direction = e.deltaY < 0 ? 1 : -1;
+                const newZoom = memory.zoom + (direction * zoomSpeed);
+                memory.zoom = Math.max(0.1, Math.min(5, newZoom));
+                const el = document.querySelector('.scene[data-scene="3"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) {
+                    updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                    updateLinesForScene3();
+                }
+                return;
+            }
+
+            // Scene 4 Zoom
+            if (currentScene === 4 && scene4State.activeMemory) {
+                const memoryId = scene4State.activeMemory;
+                const memory = scene4State.memories[memoryId];
+                if (memory.locked) return;
+                const direction = e.deltaY < 0 ? 1 : -1;
+                const newZoom = memory.zoom + (direction * zoomSpeed);
+                memory.zoom = Math.max(0.1, Math.min(5, newZoom));
+                const el = document.querySelector('.scene[data-scene="4"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) {
+                    updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                    updateLinesForScene4();
+                }
+                return;
+            }
+
+            // Scene 5 Zoom
+            if (currentScene === 5 && scene5State.activeMemory) {
+                const memoryId = scene5State.activeMemory;
+                const memory = scene5State.memories[memoryId];
+                if (memory.locked) return;
+                const direction = e.deltaY < 0 ? 1 : -1;
+                const newZoom = memory.zoom + (direction * zoomSpeed);
+                memory.zoom = Math.max(0.1, Math.min(5, newZoom));
+                const el = document.querySelector('.scene[data-scene="5"] .memory-item[data-memory="' + memoryId + '"]');
+                if (el) {
+                    updateMemoryTransform(el, memory.x, memory.y, memory.zoom);
+                    updateLinesForScene5();
+                }
+                return;
+            }
+        }, { passive: true });
+        elements.progressDots.forEach(dot => { dot.addEventListener('click', (e) => { e.stopPropagation(); switchScene(parseInt(dot.dataset.scene)); }); });
+        elements.progressTrack.addEventListener('click', (e) => { if (currentState !== STATE.MAIN) return; const rect = elements.progressTrack.getBoundingClientRect(); const sceneNum = Math.round(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * 5) + 1; switchScene(sceneNum); });
+        elements.escExit.addEventListener('click', (e) => { e.stopPropagation(); returnToProfile(); });
+        console.log('[Portfolio] System initialized');
+        console.log('[Portfolio] Scene 1: 5 memories with connections');
+        console.log('[Portfolio] Scene 2: 4 memories with connections');
+        console.log('[Portfolio] Scene 3: 3 memories with connections');
+        console.log('[Portfolio] Scene 4: 2 memories with connections');
+        console.log('[Portfolio] Scene 5: 2 memories with connections');
+        console.log('[Portfolio] Scene 6: Text only - Borges quote');
+
+        // Setup interactions after DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup memory interactions for all scenes
+            for (let i = 1; i <= 5; i++) {
+                setupMemoryInteractions(i);
+                setupLineInteractions(i);
+                // Interactions are enabled by default, only disabled during Fx-Enter operation
+                interactionState['scene' + i].enabled = true;
+            }
+
+            // Modal close button
+            const closeBtn = document.getElementById('modal-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+
+            // Close modal when clicking overlay
+            const modalOverlay = document.getElementById('interaction-modal');
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', function(e) {
+                    if (e.target === modalOverlay) {
+                        closeModal();
+                    }
+                });
+            }
+
+            // Close modal with ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+
+            // Image zoom close button
+            const zoomCloseBtn = document.getElementById('image-zoom-close');
+            if (zoomCloseBtn) {
+                zoomCloseBtn.addEventListener('click', closeImageZoom);
+            }
+
+            // Close image zoom when clicking overlay
+            const zoomOverlay = document.getElementById('image-zoom-modal');
+            if (zoomOverlay) {
+                zoomOverlay.addEventListener('click', function(e) {
+                    if (e.target === zoomOverlay) {
+                        closeImageZoom();
+                    }
+                });
+            }
+
+            // Close image zoom with ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && zoomOverlay && zoomOverlay.classList.contains('active')) {
+                    closeImageZoom();
+                }
+            });
+            console.log('[Interaction] All interactions initialized');
+        });
+    </script>
+</body>
+</html>

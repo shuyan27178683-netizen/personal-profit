@@ -1,0 +1,149 @@
+“场景二-记忆1”的弹窗内容：
+-中文标题：记忆1
+-英文标题:(自行翻译)
+-中文描述：潜意识场域：发烧时的梦境。空间坐标为绝对的黑暗。在这段视觉档案中，一个正方体与一个小球呈现出无限繁殖与生长的态势，直至填满全部的物理边界。提取我置身于这一现场的感知：是对绝对压迫与空间挤压的恐惧。
+-英文描述：Subconscious site: A fever-induced dream. The spatial coordinates are absolute darkness. In this visual archive, a cube and a small sphere multiply and grow infinitely until they fill the entire physical boundary. Extracting my perception of being within this scene: it is the fear of absolute oppression and spatial compression.
+-（图片不变）
+
+“场景二-记忆2”的弹窗内容：
+-中文标题：记忆2
+-英文标题：（自行翻译）
+-中文描述：概念场域：新生与死亡。两者构成了一种永恒的结构性冲突。提取我的经验档案：我无法在单一的时间切片内，同时直面这两种并置的极端生命现场。
+-英文描述：Conceptual site: Birth and death. The two constitute a perpetual structural conflict. Extracting my empirical archive: I am unable to confront these two juxtaposed, extreme scenes of life simultaneously within a single temporal slice.
+（图片不变）
+
+“场景二-记忆3”的弹窗内容：
+-中文标题：记忆3
+-英文标题：（自行翻译）
+-中文描述：意识结构：非均匀的内部填充。我将人的思维视作枕头内的棉絮。审视这一认知场域：其一端处于高密度的充实体状态，另一端则呈现出无规则的发散与游离。
+-英文描述：Cognitive structure: Non-uniform internal filling. I conceptualize human thought as the cotton batting within a pillow. Examining this cognitive site: one end exists in a state of high-density fullness, while the other exhibits irregular divergence and wandering.
+-（图片不变）
+
+“场景二-记忆4”的弹窗内容：
+-中文标题：记忆4
+-英文标题：（自行翻译）
+-中文描述：认知基准：感知。我始终确信其作为判断标尺的绝对有效性。在我的观念框架中，它被具象化为一条线性的连接介质，精准地缝合了“昨日”与“明日”这两个分立的时间场域。
+-英文描述：Cognitive baseline: Perception. I consistently affirm its absolute validity as a metric of judgment. Within my conceptual framework, it is materialized as a linear connective medium, precisely suturing the disjointed temporal sites of "yesterday" and "tomorrow."
+（图片不变）
+
+场景二中白色连接线的交互弹窗内容：
+这个部分在弹窗左边标题区要设置十一个，我记得有让你保留，选择切换功能。左，右边弹窗内字体字号不用改变，如果文字长度超出文本框的显示限制，左边标题区在分界线出，设置可以下拉的半透明进度条，右边在关闭按钮下设置可以下拉的半透明进度条，可以下来显示超出限制的内容。接下来我会分别描述左边标题和标题对应的描述与图片，在弹窗的显示中我需要换行的时候我会在文字描述中添加“[换行]”的指令，但这两个括号和两个文字不要出现在正文显示中：
+1.
+-中文标题：序言
+-英文标题：（自行翻译）
+-中文描述：
+人生实化曰魄，既生魄，阳曰魂。用物精多，则魂魄强。是以有精爽至于神明。匹夫匹妇强死，其魂魄犹能凭依于人，以为淫厉，况良宵......其用物也弘矣，其族又大，所凭厚矣，而强死，能为鬼，不亦宜乎！
+-英文描述：
+When human life first takes form, its physical essence is called Po (the Yin soul). Once the Po is formed, the vital energy that emerges is called Hun (the Yang soul). The more material essence one absorbs, the stronger their Hun and Po become. Thus, one's spirit can grow pure and radiant, even reaching the realm of the divine.[换行]
+Even when ordinary men and women suffer violent deaths, their souls can still possess the living and manifest as malicious, vengeful spirits. How much more so for Liang Xiao... The worldly essence he consumed was vast, his clan was great, and the foundation he relied upon was profoundly deep. Having met a violent end, is it not entirely fitting that he is capable of manifesting as a formidable ghost!
+-（无图片显示）
+
+2.
+-中文标题：《腑》
+-英文标题；《FU》
+-中文描述：
+系列数字绘画 2023-2024[换行]
+藏器曰腑，精神魂志器也 . 瘿生，五百年成棔，千载成主器 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessels of storage are called Fu; they are the receptacles for essence, spirit, soul, and will. When a Ying (abnormal growth) is born, it takes five hundred years for it to mature into a Hun (spirit-wood), and a thousand years to become a Master Vessel.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\1.png
+
+3.
+-中文标题：《迴》
+-英文标题：《HUI》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰迴，悬空挂壁，所近之声皆习，是为迴 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Hui. Suspended in mid-air and hung upon the wall, it absorbs and learns every sound that draws near. Thus, it is known as Hui.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\2.png
+
+4.
+-中文标题：《棔》
+-英文标题：《HUN》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰棔，有形之躯，成积之魄.
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Hun. It is a corporeal form, forged from the deep accumulation of Po (the Yin soul).
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\3.png
+
+5.
+-中文标题：《巍》
+-英文标题：《WEI》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰巍，巍巍所护，为南山 . 无惧强，以身护弱 . 如遇强，伤则入生者腹 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Wei. Its towering presence stands guard over the Southern Mountain. Fearing no power, it shields the weak with its own physical form. Yet, if confronted by a formidable foe and wounded, it will enter the abdomen of a living host.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\4.png
+
+6.
+-中文标题：《颙》
+-英文标题：《YONG》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰颙，体生百目，恶者无处遁 . 口可出大水，惩恶者 . 十恶不赦者，生风逐之 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Yong. A hundred eyes grow upon its form, leaving the wicked nowhere to hide. From its mouth, it can unleash sweeping floods to punish evildoers. As for those whose sins are utterly unforgivable, it conjures fierce winds to hunt them down.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\5.png
+
+7.
+-中文标题：《旌》
+-英文标题：《JING》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰旌，体生须，须孕器，器奖善者。目为镜，警善者常自省。
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Jing. Tendrils sprout from its form, gestating lesser vessels within them to reward the virtuous. Its eyes serve as mirrors, admonishing the good to engage in constant self-reflection.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\6.png
+
+8.
+-中文标题：《瘿》
+-英文标题：《YING》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰瘿，众生千年后成瘿，腹可藏六腑 .  隐于雾 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Ying. After a millennium, all living beings transfigure into a Ying. Its abdomen can contain the six Fu (visceral vessels). It lurks concealed within the mist.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\7.png
+
+9.
+-中文标题：《蜞酴》
+-英文标题：《QI TU》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰蜞酴，三首八臂，首三目 . 生骨翼，振翅千里 . 善笑，笑则生雾 . 雾凝露，露涂物，物去自返 .
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Qi Tu. It manifests with three heads and eight arms, each head bearing three eyes. Skeletal wings sprout from its form; a single beat carries it a thousand miles. It delights in laughter, and from its laughter, mist is born. This mist condenses into dew—anoint an object with it, and though the object departs, it shall always return of its own accord.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\8.png
+
+10.
+-中文标题：《囩》
+-英文标题：《YUN》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰囩，未临世时南无天，踏元伴云而降，始有雨 . 观其面者，死而复生 . 伴其之物，去而自返 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Yun. Before its advent into the world, the South knew no heavens. Treading upon primordial essence, it descended accompanied by clouds, and only then did rain come to be. Those who behold its face shall perish, only to be resurrected. As for the entities that accompany it, though they may depart, they shall always return of their own accord.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\9.png
+
+11.
+-中文标题：《蚨》
+-英文标题：《FU》
+-中文描述：
+系列数字绘画2023-2024[换行]
+藏器曰蚨，生时南山现 . 拾目不可同开，脖如狮鬃，颈缠贯，耳串柒魂，面覆甲 . 
+-英文描述：
+Series of Digital Paintings 2023–2024[换行]
+The vessel of storage is called Fu. Upon its birth, it manifests at the Southern Mountain. Its ten eyes must never open simultaneously. Its neck boasts a mane like that of a lion and is entwined with strings of ancient coins. Seven souls are threaded through its ears, and its face is concealed behind a mask of heavy armor.
+-图片路径：D:\twin\personal-profit\braindance-portfolio\交互页\2\10.png
